@@ -3105,3 +3105,1528 @@ Require stack:
   ]
 }
  GET / 500 in 72ms
+ ✓ Compiled in 2.2s (502 modules)
+ ✓ Compiled in 625ms (502 modules)
+ ✓ Compiled in 2.7s (838 modules)
+ ✓ Compiled in 2.2s (838 modules)
+ ✓ Compiled in 571ms (502 modules)
+ ✓ Compiled in 441ms (502 modules)
+ ✓ Compiled in 541ms (502 modules)
+ ✓ Compiled in 525ms (502 modules)
+ ✓ Compiled in 2.7s (842 modules)
+ ✓ Compiled in 2.1s (843 modules)
+ ✓ Compiled in 753ms (843 modules)
+ ✓ Compiled in 772ms (505 modules)
+ ✓ Compiled in 644ms (505 modules)
+ ✓ Compiled in 8.1s (505 modules)
+ ✓ Compiled in 16.7s (908 modules)
+ ✓ Compiled (894 modules)
+ ✓ Compiled in 3.7s (505 modules)
+ ✓ Compiled in 939ms (505 modules)
+ ✓ Compiled in 5.3s (894 modules)
+ ✓ Compiled in 9.6s (908 modules)
+ ✓ Compiled in 7.1s (908 modules)
+ ✓ Compiled in 3.5s (908 modules)
+ ✓ Compiled in 6s (908 modules)
+ ✓ Compiled in 3.7s (908 modules)
+ ✓ Compiled in 5.9s (908 modules)
+ ✓ Compiled in 5.9s (908 modules)
+ ✓ Compiled in 4.7s (908 modules)
+ ✓ Compiled in 2.7s (908 modules)
+ ✓ Compiled in 4.9s (908 modules)
+ ✓ Compiled in 3.8s (844 modules)
+ ✓ Compiled in 2.9s (909 modules)
+ ✓ Compiled in 713ms (505 modules)
+ ✓ Compiled in 3.4s (505 modules)
+ ✓ Compiled in 3.3s (505 modules)
+ ✓ Compiled in 1841ms (844 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 3.1s (346 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 4.2s (854 modules)
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\_not-found\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\_not-found\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET / 500 in 7723ms
+ ○ Compiling /[region]/[[...slug]] ...
+ ✓ Compiled /[region]/[[...slug]] in 1848ms (377 modules)
+ GET /_next/static/chunks/fallback/pages/_error.js 404 in 3505ms
+ GET /_next/static/chunks/fallback/main.js 404 in 3509ms
+ GET /_next/static/chunks/fallback/webpack.js 404 in 3522ms
+ GET /_next/static/chunks/fallback/pages/_app.js 404 in 3522ms
+ GET /_next/static/chunks/fallback/react-refresh.js 404 in 3527ms
+ ⨯ Failed to generate static paths for /[region]/[[...slug]]:
+Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ]
+}
+ ⨯ Failed to generate static paths for /[region]/[[...slug]]:
+Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ]
+}
+ ⨯ Failed to generate static paths for /[region]/[[...slug]]:
+Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ]
+}
+ ⨯ Failed to generate static paths for /[region]/[[...slug]]:
+Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ]
+}
+ ⨯ Failed to generate static paths for /[region]/[[...slug]]:
+Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ]
+}
+ GET / 200 in 903ms
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app-pages-internals.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app-pages-internals.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app-pages-internals.js'
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET /_next/static/css/app/layout.css?v=1795978522802 500 in 1495ms
+ GET /_next/static/chunks/main-app.js?v=1795978522802 500 in 1446ms
+ GET /_next/static/chunks/app-pages-internals.js 500 in 1401ms
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET /_next/static/chunks/app/not-found.js 500 in 1453ms
+ GET /_next/static/chunks/app/page.js 500 in 1454ms
+ GET / 200 in 310ms
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './vendor-chunks/styled-jsx.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\static-paths-worker.js
+- D:\web for interior\node_modules\next\dist\compiled\jest-worker\processChild.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16) {
+  type: 'Error',
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\static-paths-worker.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\compiled\\jest-worker\\processChild.js'
+  ],
+  page: '/_next/static/chunks/app/page.js'
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\[region]\[[...slug]]\page.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:198:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:111:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:162:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\[region]\\[[...slug]]\\page.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET /_next/static/css/app/layout.css?v=1795978551836 500 in 1836ms
+ GET /_next/static/chunks/main-app.js?v=1795978551836 500 in 1829ms
+ GET /_next/static/chunks/app-pages-internals.js 500 in 1829ms
+ GET /_next/static/chunks/app/not-found.js 500 in 1786ms
+ GET /_next/static/chunks/app/page.js 500 in 1747ms
+ ✓ Compiled in 2.3s (506 modules)
+ ✓ Compiled in 3.9s (881 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 2.1s (348 modules)
+ GET / 404 in 598ms
+ GET / 404 in 441ms
+ GET / 404 in 43ms
+ GET / 404 in 126ms
+ GET / 404 in 105ms
+ GET / 404 in 60ms
+ GET / 404 in 126ms
+ GET / 404 in 85ms
+ GET / 404 in 103ms
+ GET / 404 in 29ms
+ GET / 404 in 32ms
+ GET / 404 in 26ms
+ GET / 404 in 30ms
+ GET / 404 in 30ms
+ GET / 404 in 22ms
+ GET / 404 in 39ms
+ GET / 404 in 38ms
+ GET / 404 in 24ms
+ GET / 200 in 507ms
+ GET / 200 in 360ms
+ ○ Compiling /api/wishlist ...
+ ✓ Compiled /api/wishlist in 1079ms (379 modules)
+ ✓ Compiled (389 modules)
+ GET /api/cart 200 in 1936ms
+ GET /api/region 200 in 1954ms
+ GET /api/wishlist 200 in 1842ms
+[Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\4.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\4.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\4.pack.gz'
+}
+[Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\7.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\7.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\7.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\7.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\7.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\7.pack.gz'
+}
+[Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\10.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\10.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\10.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\10.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\10.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\10.pack.gz'
+}
+[Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\13.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\13.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\13.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\13.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\13.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\web for interior\\.next\\cache\\webpack\\server-development\\13.pack.gz'
+}
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, stat 'D:\web for interior\.next\cache\webpack\server-development\4.pack.gz'
+ ⨯ Error: Cannot find module './7787.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\api\cart\route.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:203:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:116:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:115:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:167:22)
+    at D:\web for interior\.next\server\app\page.js:1:31396
+    at Object.<anonymous> (D:\web for interior\.next\server\app\page.js:1:31448)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:98:84
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:98:26)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36)
+    at async DevServer.findPageComponents (D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (D:\web for interior\node_modules\next\dist\server\base-server.js:1894:24)
+    at async DevServer.renderToResponseImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:1946:32)
+    at async DevServer.pipeImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:921:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\web for interior\node_modules\next\dist\server\next-server.js:272:17)
+    at async DevServer.handleRequestImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:817:17)
+    at async D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:339:20
+    at async Span.traceAsyncFn (D:\web for interior\node_modules\next\dist\trace\trace.js:154:20)
+    at async DevServer.handleRequest (D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:336:24)
+    at async invokeRender (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:173:21)
+    at async handleRequest (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:350:24)
+    at async requestHandlerImpl (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:374:13)
+    at async Server.requestListener (D:\web for interior\node_modules\next\dist\server\lib\start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\api\\cart\\route.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ],
+  page: '/'
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\api\cart\route.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:203:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:116:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:115:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:167:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\api\\cart\\route.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET / 500 in 108ms
+ ⨯ Error: Cannot find module './7787.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\api\cart\route.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:203:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:116:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:115:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:167:22)
+    at D:\web for interior\.next\server\app\page.js:1:31396
+    at Object.<anonymous> (D:\web for interior\.next\server\app\page.js:1:31448)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:98:84
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:98:26)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36)
+    at async DevServer.findPageComponents (D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:577:20)
+    at async DevServer.renderPageComponent (D:\web for interior\node_modules\next\dist\server\base-server.js:1894:24)
+    at async DevServer.renderToResponseImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:1946:32)
+    at async DevServer.pipeImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:921:25)
+    at async NextNodeServer.handleCatchallRenderRequest (D:\web for interior\node_modules\next\dist\server\next-server.js:272:17)
+    at async DevServer.handleRequestImpl (D:\web for interior\node_modules\next\dist\server\base-server.js:817:17)
+    at async D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:339:20
+    at async Span.traceAsyncFn (D:\web for interior\node_modules\next\dist\trace\trace.js:154:20)
+    at async DevServer.handleRequest (D:\web for interior\node_modules\next\dist\server\dev\next-dev-server.js:336:24)
+    at async invokeRender (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:173:21)
+    at async handleRequest (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:350:24)
+    at async requestHandlerImpl (D:\web for interior\node_modules\next\dist\server\lib\router-server.js:374:13)
+    at async Server.requestListener (D:\web for interior\node_modules\next\dist\server\lib\start-server.js:141:13) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\api\\cart\\route.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ],
+  page: '/'
+}
+ ⨯ Error: Cannot find module './9161.js'
+Require stack:
+- D:\web for interior\.next\server\webpack-runtime.js
+- D:\web for interior\.next\server\app\api\cart\route.js
+- D:\web for interior\node_modules\next\dist\server\require.js
+- D:\web for interior\node_modules\next\dist\server\load-components.js
+- D:\web for interior\node_modules\next\dist\build\utils.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-middleware.js
+- D:\web for interior\node_modules\next\dist\server\dev\hot-reloader-webpack.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-utils\setup-dev-bundler.js
+- D:\web for interior\node_modules\next\dist\server\lib\router-server.js
+- D:\web for interior\node_modules\next\dist\server\lib\start-server.js
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1475:15)
+    at D:\web for interior\node_modules\next\dist\server\require-hook.js:55:36
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1048:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1072:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1093:12)
+    at Module._load (node:internal/modules/cjs/loader:1261:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at __webpack_require__.f.require (D:\web for interior\.next\server\webpack-runtime.js:203:28)
+    at D:\web for interior\.next\server\webpack-runtime.js:116:40
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (D:\web for interior\.next\server\webpack-runtime.js:115:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (D:\web for interior\.next\server\webpack-runtime.js:167:22)
+    at D:\web for interior\.next\server\pages\_document.js:1:335
+    at Object.<anonymous> (D:\web for interior\.next\server\pages\_document.js:1:377)
+    at Module._compile (node:internal/modules/cjs/loader:1831:14)
+    at Object..js (node:internal/modules/cjs/loader:1971:10)
+    at Module.load (node:internal/modules/cjs/loader:1552:32)
+    at Module._load (node:internal/modules/cjs/loader:1354:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1575:12)
+    at mod.require (D:\web for interior\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:191:16)
+    at requirePage (D:\web for interior\node_modules\next\dist\server\require.js:109:84)
+    at D:\web for interior\node_modules\next\dist\server\load-components.js:72:65
+    at async Promise.all (index 0)
+    at async loadComponentsImpl (D:\web for interior\node_modules\next\dist\server\load-components.js:71:33)
+    at async DevServer.findPageComponentsImpl (D:\web for interior\node_modules\next\dist\server\next-server.js:709:36) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\web for interior\\.next\\server\\webpack-runtime.js',
+    'D:\\web for interior\\.next\\server\\app\\api\\cart\\route.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\require.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\load-components.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\build\\utils.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-middleware.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\dev\\hot-reloader-webpack.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-utils\\setup-dev-bundler.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\router-server.js',
+    'D:\\web for interior\\node_modules\\next\\dist\\server\\lib\\start-server.js'
+  ]
+}
+ GET / 500 in 44ms

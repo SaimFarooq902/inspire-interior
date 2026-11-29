@@ -13,8 +13,12 @@ import PixelConsent from "@/components/PixelConsent";
 import { prisma } from "@/lib/prisma";
 
 export const metadata = {
-  title: "Inspire Interiors — Handcrafted Doors & Interiors, Dubai",
-  description: "Bespoke doors, kitchens, wardrobes and furniture for the UAE's most distinguished homes. Handcrafted in Dubai since 2009.",
+  title: "INSPIRE INTERIORS — Architectural Woodwork & Bespoke Living",
+  description: "Bespoke doors, kitchens, wardrobes, media walls and wall paneling. Handcrafted architectural millwork across Pakistan, Saudi Arabia, the UAE, and worldwide.",
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/brand-monogram.svg",
+  },
 };
 
 export default async function RootLayout({ children }) {
@@ -27,9 +31,12 @@ export default async function RootLayout({ children }) {
     phone = rows[0]?.value || "";
     const conn = await prisma.metaConnection.findFirst();
     pixelId = conn?.pixelId || process.env.META_PIXEL_ID || "";
-  } catch {}
+  } catch { }
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      </head>
       <body>
         <StoreProvider>
           <AnnouncementBar announcements={announcements} />

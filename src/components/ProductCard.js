@@ -15,7 +15,15 @@ export function ProductCard({ p, priorityTag }) {
       <article className="group glass rounded-2xl overflow-hidden card-hover relative">
         <Link href={`/product/${p.slug}`} className="block relative aspect-[4/5] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt={p.name} loading="lazy" className="zoom-img w-full h-full object-cover" />
+          <img
+            src={p.image}
+            alt={p.name}
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.src = "/site/1600585154340-be6161a56a0c.jpg";
+            }}
+            className="zoom-img w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-70" />
           {off && <span className="absolute top-3 left-3 bg-gold text-espresso text-[10px] font-semibold tracking-widest px-2.5 py-1 rounded-full">−{off}%</span>}
           {priorityTag && <span className="absolute top-3 right-3 glass rounded-full px-2.5 py-1 text-[9px] tracking-[.2em] uppercase text-champagne">{priorityTag}</span>}
@@ -47,7 +55,14 @@ export function ProductCard({ p, priorityTag }) {
           <div className="absolute inset-0 bg-black/70" />
           <div className="relative glass-strong rounded-3xl max-w-3xl w-full overflow-hidden grid md:grid-cols-2" onClick={e => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt={p.name} className="h-64 md:h-full w-full object-cover" />
+            <img
+              src={p.image}
+              alt={p.name}
+              onError={(e) => {
+                e.currentTarget.src = "/site/1600585154340-be6161a56a0c.jpg";
+              }}
+              className="h-64 md:h-full w-full object-cover"
+            />
             <div className="p-8">
               <button onClick={() => setQv(false)} className="absolute top-4 right-5 text-xl hover:text-gold">×</button>
               <p className="eyebrow mb-2">{p.category.replace(/-/g, " ")}</p>

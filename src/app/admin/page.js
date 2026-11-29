@@ -50,7 +50,18 @@ function CommandCenter() {
       <main className="flex-1 p-6 lg:p-10">
         <div className="flex items-center justify-between mb-8">
           <h1 className="display text-3xl capitalize">{modules.find(m => m[0] === view)?.[1] || view}</h1>
-          {msg && <span className="text-gold text-sm">{msg}</span>}
+          <div className="flex items-center gap-3">
+            {["leads", "quotations", "orders"].includes(view) && (
+              <a
+                href={`/api/admin/export?type=${view}`}
+                download
+                className="btn btn-outline !py-1.5 !px-3 !text-[10px] tracking-wider uppercase text-gold border-gold/40"
+              >
+                Export CSV ↓
+              </a>
+            )}
+            {msg && <span className="text-gold text-sm">{msg}</span>}
+          </div>
         </div>
         {view === "overview" && <Overview stats={stats} />}
         {view === "meta" && <MetaModule flash={flash} />}
