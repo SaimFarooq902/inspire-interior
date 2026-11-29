@@ -1,0 +1,43 @@
+/* Inspire Interiors — refined luxury interaction and accessibility layer */
+
+:root {
+  --espresso: #1e1b18;
+  --chocolate: #29231e;
+  --gold: #c5a059;
+  --champagne: #e8d7b7;
+  --cream: #f7f3ee;
+}
+
+html { scroll-padding-top: 5rem; }
+body { background-color: var(--espresso); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.display { text-wrap: balance; }
+.eyebrow { line-height: 1.6; }
+.btn { min-height: 2.8rem; }
+.btn-gold { box-shadow: 0 4px 18px rgba(197,160,89,.16); }
+.btn-gold:hover { box-shadow: 0 10px 34px rgba(197,160,89,.32); }
+
+.glass, .glass-strong, .glass-cream {
+  box-shadow: 0 12px 40px rgba(0,0,0,.08);
+}
+.card-hover { will-change: transform; }
+.group:focus-within .zoom-img { transform: scale(1.035); }
+
+::selection { background: var(--champagne); color: var(--espresso); }
+
+@media (max-width: 640px) {
+  .eyebrow { font-size: .62rem; letter-spacing: .24em; }
+  .btn { padding: .72rem 1.25rem; font-size: .72rem; letter-spacing: .11em; }
+  .card-hover:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

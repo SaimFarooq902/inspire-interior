@@ -1,0 +1,57 @@
+  ▲ Next.js 14.2.15
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/31) ...
+   Generating static pages (7/31) 
+   Generating static pages (15/31) 
+   Generating static pages (23/31) 
+ ✓ Generating static pages (31/31)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    7.3 kB          101 kB
+├ ○ /_not-found                          138 B          87.3 kB
+├ ○ /account                             3.08 kB        90.3 kB
+├ ○ /admin                               5.68 kB        99.7 kB
+├ ○ /admin/login                         922 B          88.1 kB
+├ ƒ /api/account                         0 B                0 B
+├ ƒ /api/admin/[model]                   0 B                0 B
+├ ƒ /api/admin/auth                      0 B                0 B
+├ ƒ /api/admin/payments/verify           0 B                0 B
+├ ○ /api/admin/stats                     0 B                0 B
+├ ƒ /api/cart                            0 B                0 B
+├ ƒ /api/checkout                        0 B                0 B
+├ ƒ /api/coupon                          0 B                0 B
+├ ƒ /api/lead                            0 B                0 B
+├ ƒ /api/newsletter                      0 B                0 B
+├ ƒ /api/payment                         0 B                0 B
+├ ƒ /api/quotation                       0 B                0 B
+├ ƒ /api/search                          0 B                0 B
+├ ƒ /api/track                           0 B                0 B
+├ ƒ /api/wishlist                        0 B                0 B
+├ ○ /cart                                1.81 kB        95.8 kB
+├ ○ /checkout                            3.5 kB         97.5 kB
+├ ○ /contact                             2.13 kB        89.3 kB
+├ ƒ /customizer                          3.06 kB        90.2 kB
+├ ƒ /materials                           180 B          94.2 kB
+├ ƒ /product/[slug]                      4.24 kB        98.2 kB
+├ ƒ /projects                            1.37 kB        88.5 kB
+├ ƒ /shop                                3.48 kB        97.5 kB
+├ ○ /story                               180 B          94.2 kB
+├ ○ /track                               2.43 kB        89.6 kB
+└ ○ /wishlist                            1.58 kB        95.6 kB
++ First Load JS shared by all            87.2 kB
+  ├ chunks/117-6728b72e7684f257.js       31.6 kB
+  ├ chunks/fd9d1056-f9341132f34b3e00.js  53.6 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+ƒ Middleware                             19 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

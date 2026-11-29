@@ -1,0 +1,503 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  sku         String
+  category    String
+  price       Float
+  compareAt   Float?
+  description String   @default("")
+  image       String
+  gallery     String   @default("[]")
+  material    String   @default("")
+  featured    Boolean  @default(false)
+  bestSeller  Boolean  @default(false)
+  newArrival  Boolean  @default(false)
+  active      Boolean  @default(true)
+  regions     String   @default("[\"uae\",\"pk\",\"intl\"]") // availability by region code
+  createdAt   DateTime @default(now())
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+  wishlistItems WishlistItem[]
+  reviews     Review[]
+}
+
+model Category {
+  id        Int    @id @default(autoincrement())
+  name      String
+  slug      String @unique
+  icon      String @default("")
+  image     String @default("")
+  sortOrder Int    @default(0)
+}
+
+model Banner {
+  id          Int      @id @default(autoincrement())
+  slot        String   @default("home")
+  title       String
+  subtitle    String   @default("")
+  ctaText     String   @default("Shop now")
+  ctaHref     String   @default("/shop")
+  image       String
+  mobileImage String   @default("")
+  video       String   @default("")
+  discount    String   @default("")
+  endsAt      DateTime?
+  style       String   @default("seasonal")
+  visible     Boolean  @default(true)
+  sortOrder   Int      @default(0)
+}
+
+model Service {
+  id       Int    @id @default(autoincrement())
+  title    String
+  desc     String @default("")
+  icon     String @default("check")
+  visible  Boolean @default(true)
+  sortOrder Int   @default(0)
+}
+
+model Testimonial {
+  id       Int    @id @default(autoincrement())
+  name     String
+  location String @default("")
+  quote    String
+  rating   Int    @default(5)
+  visible  Boolean @default(true)
+}
+
+model Project {
+  id        Int    @id @default(autoincrement())
+  title     String
+  location  String @default("")
+  beforeImg String @default("")
+  afterImg  String @default("")
+  image     String @default("")
+  desc      String @default("")
+  visible   Boolean @default(true)
+  sortOrder Int    @default(0)
+}
+
+model SocialPost {
+  id       Int    @id @default(autoincrement())
+  platform String @default("instagram")
+  kind     String @default("photo")
+  image    String
+  caption  String @default("")
+  link     String @default("")
+  visible  Boolean @default(true)
+  sortOrder Int   @default(0)
+}
+
+model SiteContent {
+  key   String @id
+  value String
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  sessionId String
+  customerId Int?
+  productId Int
+  qty       Int      @default(1)
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id])
+  @@unique([sessionId, productId])
+}
+
+model WishlistItem {
+  id        Int      @id @default(autoincrement())
+  sessionId String
+  customerId Int?
+  productId Int
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id])
+  @@unique([sessionId, productId])
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  number     String   @unique
+  customerId Int?
+  name       String
+  email      String
+  phone      String   @default("")
+  address    String
+  city       String   @default("")
+  emirate    String   @default("Dubai")
+  notes      String   @default("")
+  total      Float
+  discount   Float    @default(0)
+  couponCode String   @default("")
+  shipping   Float    @default(0)
+  tax        Float    @default(0)
+  status     String   @default("new") // new | confirmed | measurement | production | finishing | quality | dispatched | delivered | cancelled
+  paymentStatus String @default("unpaid") // unpaid | paid
+  paymentMethod String @default("cod")
+  tracking   String   @default("[]")
+  adminNotes String   @default("")
+  regionCode String   @default("uae")
+  createdAt  DateTime @default(now())
+  items      OrderItem[]
+  production ProductionJob?
+  payments   Payment[]
+  customer   Customer? @relation(fields: [customerId], references: [id])
+}
+
+model OrderItem {
+  id        Int    @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  name      String
+  price     Float
+  qty       Int
+  order     Order  @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model AdminUser {
+  id        Int    @id @default(autoincrement())
+  username  String @unique
+  password  String
+  role      String @default("super")
+  createdAt DateTime @default(now())
+}
+
+model Customer {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  password     String
+  name         String
+  phone        String   @default("")
+  createdAt    DateTime @default(now())
+  orders       Order[]
+  addresses    Address[]
+  reviews      Review[]
+  quotes       Quotation[]
+  tickets      SupportTicket[]
+}
+
+model Address {
+  id        Int      @id @default(autoincrement())
+  customerId Int
+  label     String   @default("Home")
+  address   String
+  city      String   @default("")
+  emirate   String   @default("Dubai")
+  isDefault Boolean  @default(false)
+  customer  Customer @relation(fields: [customerId], references: [id])
+}
+
+model Coupon {
+  id           Int      @id @default(autoincrement())
+  code         String   @unique
+  type         String   @default("percent") // percent | fixed
+  value        Float
+  minOrder     Float    @default(0)
+  maxDiscount  Float?
+  firstOrderOnly Boolean @default(false)
+  category     String   @default("")
+  usageLimit   Int      @default(0)
+  usedCount    Int      @default(0)
+  expiresAt    DateTime?
+  active       Boolean  @default(true)
+}
+
+model Material {
+  id        Int    @id @default(autoincrement())
+  name      String
+  slug      String @unique
+  desc      String @default("")
+  image     String @default("")
+  finishes  String @default("[]")
+  properties String @default("")
+  pricePerSqft Float @default(0)
+  available Boolean @default(true)
+  sortOrder Int    @default(0)
+}
+
+model Quotation {
+  id          Int      @id @default(autoincrement())
+  ref         String   @unique
+  name        String
+  email       String
+  phone       String   @default("")
+  customerId  Int?
+  productType String   @default("")
+  material    String   @default("")
+  finish      String   @default("")
+  width       Float?  
+  height      Float?  
+  qty         Int      @default(1)
+  notes       String   @default("")
+  estimate    Float?
+  adminPrice  Float?
+  status      String   @default("new") // new | priced | approved | rejected | converted
+  createdAt   DateTime @default(now())
+  items       QuotationItem[]
+  customer    Customer? @relation(fields: [customerId], references: [id])
+}
+
+model QuotationItem {
+  id          Int    @id @default(autoincrement())
+  quotationId Int
+  label       String
+  detail      String @default("")
+  price       Float
+  quotation   Quotation @relation(fields: [quotationId], references: [id])
+}
+
+model ProductionJob {
+  id          Int      @id @default(autoincrement())
+  stage       String   @default("measurement")
+  deadline    DateTime?
+  notes       String   @default("")
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updates     ProductionUpdate[]
+  orderId     Int?     @unique
+  order       Order?   @relation(fields: [orderId], references: [id])
+}
+
+model ProductionUpdate {
+  id        Int      @id @default(autoincrement())
+  jobId     Int
+  stage     String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  job       ProductionJob @relation(fields: [jobId], references: [id])
+}
+
+model Payment {
+  id          Int      @id @default(autoincrement())
+  method      String
+  amount      Float
+  reference   String   @default("")
+  status      String   @default("pending") // pending | paid | failed | refunded
+  createdAt   DateTime @default(now())
+  events      PaymentEvent[]
+  orderId     Int
+  order       Order    @relation(fields: [orderId], references: [id])
+}
+
+model PaymentEvent {
+  id        Int      @id @default(autoincrement())
+  paymentId Int
+  kind      String
+  detail    String   @default("")
+  createdAt DateTime @default(now())
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+}
+
+model Lead {
+  id        Int      @id @default(autoincrement())
+  kind      String   @default("contact") // contact | consultation | whatsapp
+  name      String
+  email     String
+  phone     String   @default("")
+  message   String   @default("")
+  status    String   @default("new") // new | contacted | qualified | consultation | quotation_sent | negotiation | won | lost
+  // attribution
+  country   String   @default("")
+  city      String   @default("")
+  regionCode String  @default("")
+  campaign  String   @default("")
+  adset     String   @default("")
+  creative  String   @default("")
+  source    String   @default("") // meta | whatsapp | website | organic
+  landingPage String @default("")
+  productInterest String @default("")
+  assignedTo String  @default("")
+  utm       String   @default("") // JSON utm_* capture
+  createdAt DateTime @default(now())
+  events    LeadEvent[]
+}
+
+model Review {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  customerId Int?
+  name       String
+  rating     Int
+  comment    String   @default("")
+  verified   Boolean  @default(false)
+  approved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  product    Product  @relation(fields: [productId], references: [id])
+  customer   Customer? @relation(fields: [customerId], references: [id])
+}
+
+model SupportTicket {
+  id        Int      @id @default(autoincrement())
+  customerId Int?
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    String   @default("open")
+  reply     String   @default("")
+  createdAt DateTime @default(now())
+  customer  Customer? @relation(fields: [customerId], references: [id])
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actor     String
+  action    String
+  detail    String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model Announcement {
+  id        Int       @id @default(autoincrement())
+  text      String
+  ctaText   String    @default("")
+  ctaHref   String    @default("")
+  countdown Boolean   @default(false)
+  endsAt    DateTime?
+  active    Boolean   @default(true)
+  sortOrder Int       @default(0)
+  region    String    @default("all") // all | uae | pk | intl
+}
+
+// Regional business configuration
+model Region {
+  id          Int    @id @default(autoincrement())
+  code        String @unique // uae | pk | sa | qa | om | bh | kw | uk | intl
+  name        String
+  currency    String @default("AED")
+  exchangeRate Float @default(1) // from AED base
+  vatPercent  Float  @default(5)
+  whatsapp    String @default("")
+  phone       String @default("")
+  email       String @default("")
+  languages   String @default("[\"en\"]") // JSON array: en, ar, ur
+  rtlSupport  Boolean @default(false)
+  active      Boolean @default(true)
+  sortOrder   Int    @default(0)
+}
+
+model DeliveryZone {
+  id          Int    @id @default(autoincrement())
+  regionCode  String
+  city        String
+  charge      Float  @default(0)
+  etaDays     Int    @default(7)
+  active      Boolean @default(true)
+}
+
+model LandingPage {
+  id         Int    @id @default(autoincrement())
+  slug       String @unique // uae, uae/dubai, pakistan, international…
+  regionCode String
+  title      String
+  subtitle   String @default("")
+  heroImage  String @default("")
+  body       String @default("") // JSON: sections
+  seoTitle   String @default("")
+  seoDesc    String @default("")
+  active     Boolean @default(true)
+}
+
+// Meta advertising
+model MetaConnection {
+  id           Int    @id @default(autoincrement())
+  label        String @default("Meta Business")
+  adAccountId  String @default("")
+  pageId       String @default("")
+  pixelId      String @default("")
+  token        String @default("") // server-side only
+  appId        String @default("")
+  appSecret    String @default("")
+  status       String @default("not_configured") // not_configured | connected | error
+  lastSyncAt   DateTime?
+}
+
+model MetaCampaign {
+  id          Int    @id @default(autoincrement())
+  name        String
+  metaId      String @default("") // live campaign id once published
+  objective   String @default("OUTCOME_TRAFFIC") // awareness | traffic | leads | whatsapp | messages | sales | retargeting | video_views
+  regionCode  String @default("uae")
+  cities      String @default("[]") // JSON array
+  country     String @default("")
+  minAge      Int    @default(25)
+  maxAge      Int    @default(65)
+  languages   String @default("[]")
+  interests   String @default("[]") // interior design, renovation, architecture, furniture
+  customAudiences String @default("[]")
+  lookalike   Boolean @default(false)
+  excludedLocations String @default("[]")
+  radiusKm    Int    @default(0) // 0 = no radius targeting
+  dailyBudget Float  @default(0)
+  lifetimeBudget Float @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  status      String @default("draft") // draft | creative_review | budget_approval | owner_authorized | published | paused | completed
+  ownerApprovedBy String @default("")
+  ownerApprovedAt DateTime?
+  notes       String @default("")
+  createdAt   DateTime @default(now())
+  creatives   AdCreative[]
+}
+
+model AdCreative {
+  id          Int    @id @default(autoincrement())
+  campaignId  Int?
+  name        String
+  placement   String @default("feed") // reels | stories | ig_feed | fb_feed | fb_stories | fb_reels | carousel | single_image | video
+  format      String @default("1:1") // 1:1 | 9:16 | 4:5
+  language    String @default("en") // en | ar | ur
+  headline    String @default("")
+  description String @default("")
+  ctaLabel    String @default("Learn More")
+  destination String @default("/uae")
+  image       String @default("")
+  video       String @default("")
+  variant     String @default("A")
+  approved    Boolean @default(false)
+  createdAt   DateTime @default(now())
+  campaign    MetaCampaign? @relation(fields: [campaignId], references: [id])
+}
+
+// Ready-to-configure regional campaign templates (Scenario A–E)
+model CampaignScenario {
+  id          Int    @id @default(autoincrement())
+  key         String @unique // dubai_doors | uae_kitchen | ig_reels_brand | whatsapp_leads | retargeting
+  title       String
+  objective   String
+  regionCode  String @default("uae")
+  cities      String @default("[]")
+  ctaLabel    String @default("")
+  destination String @default("")
+  playbook    String @default("") // structured JSON config
+  sortOrder   Int    @default(0)
+}
+
+// Lead attribution & CRM
+model LeadEvent {
+  id        Int      @id @default(autoincrement())
+  leadId    Int
+  stage     String   // contacted | qualified | consultation | quotation_sent | negotiation | won | lost
+  note      String   @default("")
+  actor     String   @default("")
+  createdAt DateTime @default(now())
+  lead      Lead     @relation(fields: [leadId], references: [id])
+}
+
+
