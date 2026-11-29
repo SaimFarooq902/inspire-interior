@@ -11,10 +11,10 @@ export default function CalculatorPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-10 max-w-3xl">
           <p className="eyebrow text-gold mb-2">Centralized Pricing Engine</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
             Custom Woodwork <em className="gold-text not-italic">Price Calculator</em>
           </h1>
-          <p className="text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
             Enter your exact architectural measurements in feet, inches, centimeters or meters. Our live calculation engine applies decimal-safe unit normalization, timber volume multipliers, and Italian polyurethane finishes.
           </p>
         </div>

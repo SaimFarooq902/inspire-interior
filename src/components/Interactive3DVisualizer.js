@@ -83,10 +83,10 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
 
           {/* 3D Door Assembly */}
           <div
-            className="relative transition-transform duration-75 ease-out shadow-2xl"
+            className="relative transition-transform duration-75 ease-out shadow-2xl max-w-[80vw]"
             style={{
-              width: "240px",
-              height: "440px",
+              width: "min(240px, 60vw)",
+              height: "min(440px, 110vw)",
               transformStyle: "preserve-3d",
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             }}
@@ -217,11 +217,10 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
                 <button
                   key={f.id}
                   onClick={() => setSelectedFinish(f.id)}
-                  className={`flex items-center gap-3 p-2.5 rounded-xl text-left text-xs transition-all border ${
-                    selectedFinish === f.id
+                  className={`flex items-center gap-3 p-2.5 rounded-xl text-left text-xs transition-all border ${selectedFinish === f.id
                       ? "border-gold bg-white/10 text-gold shadow-lg"
                       : "border-white/10 hover:border-white/30 text-cream/80"
-                  }`}
+                    }`}
                 >
                   <span
                     className="w-7 h-7 rounded-lg shrink-0 border border-white/20 shadow-inner"
@@ -247,11 +246,10 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
                 <button
                   key={ps.id}
                   onClick={() => setPanelStyle(ps.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs transition-all border ${
-                    panelStyle === ps.id
+                  className={`px-3.5 py-2 rounded-xl text-xs transition-all border ${panelStyle === ps.id
                       ? "border-gold bg-white/10 text-gold font-medium"
                       : "border-white/10 hover:border-white/30 text-cream/80"
-                  }`}
+                    }`}
                 >
                   {ps.name}
                 </button>
@@ -269,11 +267,10 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
                 <button
                   key={h.id}
                   onClick={() => setSelectedHandle(h.id)}
-                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs text-left transition-all border ${
-                    selectedHandle === h.id
+                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-xs text-left transition-all border ${selectedHandle === h.id
                       ? "border-gold bg-white/10 text-gold font-medium"
                       : "border-white/10 hover:border-white/30 text-cream/80"
-                  }`}
+                    }`}
                 >
                   <span>{h.name}</span>
                   <span

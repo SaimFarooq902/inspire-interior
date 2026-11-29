@@ -9,7 +9,7 @@ export default function StoryPage() {
         <div className="absolute inset-0 bg-espresso/80" />
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="eyebrow mb-4">Since 2009 · Al Quoz, Dubai</p>
-          <h1 className="display text-5xl md:text-7xl mb-6">The <em className="gold-text not-italic">Atelier</em> Story</h1>
+          <h1 className="display text-4xl sm:text-5xl md:text-7xl mb-6">The <em className="gold-text not-italic">Atelier</em> Story</h1>
           <p className="text-cream/75 max-w-2xl mx-auto">One workshop. Forty-eight artisans. A city that builds fast — and one brand that builds slowly, deliberately, by hand.</p>
         </div>
       </section>
@@ -20,7 +20,7 @@ export default function StoryPage() {
           <p>We do not laminate. We do not rush. Every commission begins at the timber rack, passes through the hands of master joiners, and leaves the workshop only when it earns the Inspire mark. Our kitchens gather families. Our wardrobes hold decades. Our doors greet you home.</p>
           <p className="text-gold font-serif text-xl">"Build it as if your own name is on the house."</p>
         </div>
-        <div className="max-w-5xl mx-auto mt-16 grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div className="max-w-5xl mx-auto mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
           {["Sustainably sourced hardwoods", "Hand-finished joinery", "10-year structural warranty", "White-glove installation"].map((t, i) => (
             <div key={t} className="glass rounded-2xl p-6 text-center card-hover">
               <p className="text-gold font-serif text-3xl mb-2">{String(i + 1).padStart(2, "0")}</p>

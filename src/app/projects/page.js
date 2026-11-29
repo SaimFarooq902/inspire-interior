@@ -13,8 +13,8 @@ export default async function ProjectsPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 max-w-2xl">
           <p className="eyebrow mb-3">Portfolio</p>
-          <h1 className="display text-4xl md:text-6xl mb-4">Homes we have <em className="gold-text not-italic">shaped</em></h1>
-          <p className="text-cream/60">Before-and-after transformations from across the Emirates. Click any image for the fullscreen gallery.</p>
+          <h1 className="display text-3xl sm:text-4xl md:text-6xl mb-4">Homes we have <em className="gold-text not-italic">shaped</em></h1>
+          <p className="text-xs sm:text-sm text-cream/60">Before-and-after transformations from across the Emirates. Click any image for the fullscreen gallery.</p>
         </div>
         <ProjectsClient projects={withTags} />
       </div>

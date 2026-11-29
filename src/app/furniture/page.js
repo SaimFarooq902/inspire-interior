@@ -23,10 +23,10 @@ export default async function CustomFurniturePage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
             <p className="eyebrow text-gold mb-2">Heirloom Craftsmanship</p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
               Bespoke Architectural <em className="gold-text not-italic">Furniture</em>
             </h1>
-            <p className="text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
               Every table, desk, and credenza is commissioned to exact architectural scale, showcasing live-edge solid walnut, solid brass mortise inlays, and silky hand-rubbed Danish oils.
             </p>
           </div>

@@ -76,18 +76,18 @@ export default function LivePriceCalculator() {
   const handleWhatsAppQuote = () => {
     const text = encodeURIComponent(
       `Hello INSPIRE INTERIORS,\n\nI calculated a live estimate for a custom woodwork piece:\n` +
-        `• Category: ${calculation.selections.category}\n` +
-        `• Timber: ${calculation.selections.wood}\n` +
-        `• Dimensions: ${calculation.dimensions.width} × ${calculation.dimensions.height} ${calculation.dimensions.unit} (${calculation.dimensions.sqft} sqft)\n` +
-        `• Thickness: ${calculation.dimensions.thicknessCm} cm\n` +
-        `• Core: ${calculation.selections.core}\n` +
-        `• Finish: ${calculation.selections.finish}\n` +
-        `• Hardware: ${calculation.selections.hardware}\n` +
-        `• Frame: ${calculation.selections.frame}\n` +
-        `• Installation: ${calculation.selections.installation}\n` +
-        `• Quantity: ${qty}\n` +
-        `• Indicative Total: ${calculation.pricing.formattedTotalPrice}\n\n` +
-        `Please confirm material availability and schedule site measurement.`
+      `• Category: ${calculation.selections.category}\n` +
+      `• Timber: ${calculation.selections.wood}\n` +
+      `• Dimensions: ${calculation.dimensions.width} × ${calculation.dimensions.height} ${calculation.dimensions.unit} (${calculation.dimensions.sqft} sqft)\n` +
+      `• Thickness: ${calculation.dimensions.thicknessCm} cm\n` +
+      `• Core: ${calculation.selections.core}\n` +
+      `• Finish: ${calculation.selections.finish}\n` +
+      `• Hardware: ${calculation.selections.hardware}\n` +
+      `• Frame: ${calculation.selections.frame}\n` +
+      `• Installation: ${calculation.selections.installation}\n` +
+      `• Quantity: ${qty}\n` +
+      `• Indicative Total: ${calculation.pricing.formattedTotalPrice}\n\n` +
+      `Please confirm material availability and schedule site measurement.`
     );
     window.open(`https://wa.me/97140000000?text=${text}`, "_blank");
   };
@@ -111,11 +111,10 @@ export default function LivePriceCalculator() {
               <button
                 key={id}
                 onClick={() => setCategory(id)}
-                className={`px-3 py-2.5 rounded-xl text-xs text-left transition-all border ${
-                  category === id
+                className={`px-3 py-2.5 rounded-xl text-xs text-left transition-all border ${category === id
                     ? "border-gold bg-white/10 text-gold font-medium"
                     : "border-white/10 hover:border-white/30 text-cream/70"
-                }`}
+                  }`}
               >
                 {label}
               </button>
@@ -132,9 +131,8 @@ export default function LivePriceCalculator() {
                 <button
                   key={u}
                   onClick={() => setUnit(u)}
-                  className={`px-2 py-0.5 rounded uppercase font-mono ${
-                    unit === u ? "bg-gold text-espresso font-bold" : "text-cream/60 hover:text-white"
-                  }`}
+                  className={`px-2 py-0.5 rounded uppercase font-mono ${unit === u ? "bg-gold text-espresso font-bold" : "text-cream/60 hover:text-white"
+                    }`}
                 >
                   {u}
                 </button>
@@ -142,7 +140,7 @@ export default function LivePriceCalculator() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-[11px] text-cream/60 block mb-1">
                 Width ({unit})
@@ -154,7 +152,7 @@ export default function LivePriceCalculator() {
                 step="0.5"
                 value={width}
                 onChange={(e) => setWidth(Math.max(1, Number(e.target.value)))}
-                className="field text-sm font-mono"
+                className="field text-sm font-mono w-full"
               />
             </div>
             <div>
@@ -168,7 +166,7 @@ export default function LivePriceCalculator() {
                 step="0.5"
                 value={height}
                 onChange={(e) => setHeight(Math.max(1, Number(e.target.value)))}
-                className="field text-sm font-mono"
+                className="field text-sm font-mono w-full"
               />
             </div>
             <div>
@@ -182,7 +180,7 @@ export default function LivePriceCalculator() {
                 step="0.5"
                 value={thicknessCm}
                 onChange={(e) => setThicknessCm(Math.max(2, Number(e.target.value)))}
-                className="field text-sm font-mono"
+                className="field text-sm font-mono w-full"
               />
             </div>
           </div>
@@ -215,11 +213,10 @@ export default function LivePriceCalculator() {
               <button
                 key={c.id}
                 onClick={() => setCoreTypeId(c.id)}
-                className={`p-3 rounded-xl text-left text-xs transition-all border ${
-                  coreTypeId === c.id
+                className={`p-3 rounded-xl text-left text-xs transition-all border ${coreTypeId === c.id
                     ? "border-gold bg-white/10 text-gold"
                     : "border-white/10 hover:border-white/30 text-cream/70"
-                }`}
+                  }`}
               >
                 <span className="font-semibold block">{c.name}</span>
                 <span className="text-[10px] text-cream/50 block mt-0.5">{c.description}</span>

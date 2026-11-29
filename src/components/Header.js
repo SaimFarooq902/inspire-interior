@@ -102,15 +102,13 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass-strong shadow-[0_12px_45px_rgba(0,0,0,.45)]" : "bg-gradient-to-b from-[#100B08]/90 via-[#17110E]/70 to-transparent"
-      }`}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "glass-strong shadow-[0_12px_45px_rgba(0,0,0,.45)]" : "bg-gradient-to-b from-[#100B08]/90 via-[#17110E]/70 to-transparent"
+        }`}
     >
       {/* Top Architectural Utility Bar */}
       <div
-        className={`hidden md:flex items-center justify-between text-[10.5px] tracking-[.18em] uppercase px-6 lg:px-10 border-b border-white/5 transition-all duration-500 ${
-          scrolled ? "h-0 overflow-hidden opacity-0 border-none" : "h-9 opacity-90"
-        }`}
+        className={`hidden md:flex items-center justify-between text-[10.5px] tracking-[.18em] uppercase px-6 lg:px-10 border-b border-white/5 transition-all duration-500 ${scrolled ? "h-0 overflow-hidden opacity-0 border-none" : "h-9 opacity-90"
+          }`}
       >
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] animate-pulse" />
@@ -136,9 +134,8 @@ export default function Header() {
                     setRegion(r.code);
                     if (r.currency) setCurrency(r.currency);
                   }}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center justify-between ${
-                    region?.code === r.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
-                  }`}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center justify-between ${region?.code === r.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
+                    }`}
                 >
                   <span>{r.name}</span>
                   <span className="text-[10px] text-gold/70">{r.currency}</span>
@@ -159,9 +156,8 @@ export default function Header() {
                 <button
                   key={c.code}
                   onClick={() => setCurrency(c.code)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center justify-between ${
-                    activeCurrency === c.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
-                  }`}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center justify-between ${activeCurrency === c.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
+                    }`}
                 >
                   <span>{c.code}</span>
                   <span className="text-cream/40 text-[10px]">{c.symbol}</span>
@@ -181,9 +177,8 @@ export default function Header() {
                 <button
                   key={l.code}
                   onClick={() => setLanguage(l.code)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center gap-2 ${
-                    currentLang === l.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
-                  }`}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-[11px] hover:bg-white/5 hover:text-gold transition-colors flex items-center gap-2 ${currentLang === l.code ? "text-gold font-semibold bg-white/5" : "text-cream/80"
+                    }`}
                 >
                   <span>{l.flag}</span>
                   <span>{l.label}</span>
@@ -197,7 +192,7 @@ export default function Header() {
       {/* Main Luxury Navigation Bar */}
       <div className="flex items-center justify-between px-5 lg:px-10 h-16 md:h-[74px]">
         {/* Brand Logo & Monogram */}
-        <Link href="/" className="hover:opacity-95 transition-opacity">
+        <Link href="/" className="hover:opacity-95 transition-opacity shrink-0 min-w-0 pr-2">
           <BrandLogoHorizontal variant="gold" withTagline={true} />
         </Link>
 
@@ -206,9 +201,8 @@ export default function Header() {
           <div onMouseEnter={() => enter("doors")} onMouseLeave={leave} className="relative py-3">
             <Link
               href="/doors"
-              className={`hover:text-gold transition-colors flex items-center gap-1 ${
-                mega === "doors" || pathname?.startsWith("/doors") ? "text-gold font-semibold" : "text-cream/90"
-              }`}
+              className={`hover:text-gold transition-colors flex items-center gap-1 ${mega === "doors" || pathname?.startsWith("/doors") ? "text-gold font-semibold" : "text-cream/90"
+                }`}
             >
               <span>{t.nav_doors}</span>
               <span className="text-[8px] opacity-60">▾</span>
@@ -218,9 +212,8 @@ export default function Header() {
           <div onMouseEnter={() => enter("woodwork")} onMouseLeave={leave} className="relative py-3">
             <Link
               href="/kitchen-cabinets"
-              className={`hover:text-gold transition-colors flex items-center gap-1 ${
-                mega === "woodwork" ? "text-gold font-semibold" : "text-cream/90"
-              }`}
+              className={`hover:text-gold transition-colors flex items-center gap-1 ${mega === "woodwork" ? "text-gold font-semibold" : "text-cream/90"
+                }`}
             >
               <span>Woodwork &amp; Living</span>
               <span className="text-[8px] opacity-60">▾</span>
@@ -229,9 +222,8 @@ export default function Header() {
 
           <Link
             href="/calculator"
-            className={`hover:text-gold transition-colors py-3 flex items-center gap-1.5 ${
-              pathname === "/calculator" ? "text-gold font-semibold" : "text-cream/90"
-            }`}
+            className={`hover:text-gold transition-colors py-3 flex items-center gap-1.5 ${pathname === "/calculator" ? "text-gold font-semibold" : "text-cream/90"
+              }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             <span>{t.nav_calculator}</span>
@@ -239,18 +231,16 @@ export default function Header() {
 
           <Link
             href="/visualizer"
-            className={`hover:text-gold transition-colors py-3 ${
-              pathname === "/visualizer" ? "text-gold font-semibold" : "text-cream/90"
-            }`}
+            className={`hover:text-gold transition-colors py-3 ${pathname === "/visualizer" ? "text-gold font-semibold" : "text-cream/90"
+              }`}
           >
             {t.nav_visualizer}
           </Link>
 
           <Link
             href="/boq"
-            className={`hover:text-gold transition-colors py-3 relative ${
-              pathname === "/boq" ? "text-gold font-semibold" : "text-cream/90"
-            }`}
+            className={`hover:text-gold transition-colors py-3 relative ${pathname === "/boq" ? "text-gold font-semibold" : "text-cream/90"
+              }`}
           >
             <span>{t.nav_boq}</span>
             {boqCount > 0 && (
@@ -263,9 +253,8 @@ export default function Header() {
           <div onMouseEnter={() => enter("projects")} onMouseLeave={leave} className="relative py-3">
             <Link
               href="/projects"
-              className={`hover:text-gold transition-colors flex items-center gap-1 ${
-                mega === "projects" || pathname === "/projects" ? "text-gold font-semibold" : "text-cream/90"
-              }`}
+              className={`hover:text-gold transition-colors flex items-center gap-1 ${mega === "projects" || pathname === "/projects" ? "text-gold font-semibold" : "text-cream/90"
+                }`}
             >
               <span>{t.nav_projects}</span>
               <span className="text-[8px] opacity-60">▾</span>
@@ -274,18 +263,16 @@ export default function Header() {
 
           <Link
             href="/wood-varieties"
-            className={`hover:text-gold transition-colors py-3 ${
-              pathname === "/wood-varieties" ? "text-gold font-semibold" : "text-cream/90"
-            }`}
+            className={`hover:text-gold transition-colors py-3 ${pathname === "/wood-varieties" ? "text-gold font-semibold" : "text-cream/90"
+              }`}
           >
             {t.nav_wood_library}
           </Link>
 
           <Link
             href="/shop"
-            className={`hover:text-gold transition-colors py-3 ${
-              pathname === "/shop" ? "text-gold font-semibold" : "text-cream/90"
-            }`}
+            className={`hover:text-gold transition-colors py-3 ${pathname === "/shop" ? "text-gold font-semibold" : "text-cream/90"
+              }`}
           >
             Catalog
           </Link>
@@ -325,7 +312,7 @@ export default function Header() {
         )}
 
         {/* Action icons & CTA */}
-        <div className="flex items-center gap-2 md:gap-3.5">
+        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
           {/* Search Button */}
           <button
             onClick={() => setSearchOpen(true)}
@@ -404,7 +391,7 @@ export default function Header() {
           {/* Master Measurement Booking CTA */}
           <Link
             href="/book-measurement"
-            className="btn btn-gold hidden lg:inline-flex !py-2.5 !px-5 !text-[10px] tracking-[.18em]"
+            className="btn btn-gold hidden 2xl:inline-flex !py-2.5 !px-5 !text-[10px] tracking-[.18em]"
           >
             {t.nav_book}
           </Link>

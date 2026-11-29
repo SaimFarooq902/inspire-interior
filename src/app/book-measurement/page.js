@@ -67,13 +67,13 @@ export default function BookMeasurementPage() {
   const handleWhatsAppBooking = () => {
     const text = encodeURIComponent(
       `Hello INSPIRE INTERIORS,\n\nI would like to book a site measurement and consultation:\n` +
-        `• Name: ${form.name || "Client"}\n` +
-        `• Phone: ${form.phone || ""}\n` +
-        `• Location: ${form.city}, ${form.country} (${form.address || "Pending"})\n` +
-        `• Project: ${form.projectType}\n` +
-        `• Preferred Schedule: ${form.preferredDate || "Earliest"} (${form.preferredTime})\n` +
-        `• Notes: ${form.notes || "None"}\n\n` +
-        `Please confirm surveyor availability and timber sample box.`
+      `• Name: ${form.name || "Client"}\n` +
+      `• Phone: ${form.phone || ""}\n` +
+      `• Location: ${form.city}, ${form.country} (${form.address || "Pending"})\n` +
+      `• Project: ${form.projectType}\n` +
+      `• Preferred Schedule: ${form.preferredDate || "Earliest"} (${form.preferredTime})\n` +
+      `• Notes: ${form.notes || "None"}\n\n` +
+      `Please confirm surveyor availability and timber sample box.`
     );
     window.open(`https://wa.me/97140000000?text=${text}`, "_blank");
   };
@@ -83,10 +83,10 @@ export default function BookMeasurementPage() {
       <div className="max-w-5xl mx-auto">
         <div className="mb-10 text-center max-w-2xl mx-auto">
           <p className="eyebrow text-gold mb-2">Technical Site Service</p>
-          <h1 className="font-serif text-4xl md:text-5xl text-cream tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-cream tracking-tight">
             Book Site Measurement &amp; <em className="gold-text not-italic">Consultation</em>
           </h1>
-          <p className="text-sm text-cream/70 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm text-cream/70 mt-3 leading-relaxed">
             Our technical site surveyor visits your location with precision laser distance meters, spirit levels, and physical timber finish swatches to inspect structural openings and subframe alignments.
           </p>
         </div>

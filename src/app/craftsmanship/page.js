@@ -45,10 +45,10 @@ export default function CraftsmanshipPage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
             <p className="eyebrow text-gold mb-2">Fifteen Years of Precision</p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
               Master Craftsmanship &amp; <em className="gold-text not-italic">Atelier</em>
             </h1>
-            <p className="text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
+            <p className="text-xs sm:text-sm md:text-base text-cream/70 mt-3 leading-relaxed">
               Explore how raw logs from certified sustainable forests are transformed into magnificent architectural portals and bespoke residential millwork.
             </p>
           </div>

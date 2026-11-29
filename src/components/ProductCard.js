@@ -51,9 +51,9 @@ export function ProductCard({ p, priorityTag }) {
         </div>
       </article>
       {qv && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-6" onClick={() => setQv(false)}>
-          <div className="absolute inset-0 bg-black/70" />
-          <div className="relative glass-strong rounded-3xl max-w-3xl w-full overflow-hidden grid md:grid-cols-2" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 overflow-y-auto" onClick={() => setQv(false)}>
+          <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" />
+          <div className="relative glass-strong rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto grid md:grid-cols-2 my-auto shadow-2xl border border-white/10" onClick={e => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={p.image}
@@ -61,10 +61,10 @@ export function ProductCard({ p, priorityTag }) {
               onError={(e) => {
                 e.currentTarget.src = "/site/1600585154340-be6161a56a0c.jpg";
               }}
-              className="h-64 md:h-full w-full object-cover"
+              className="h-56 md:h-full w-full object-cover"
             />
-            <div className="p-8">
-              <button onClick={() => setQv(false)} className="absolute top-4 right-5 text-xl hover:text-gold">×</button>
+            <div className="p-6 md:p-8">
+              <button onClick={() => setQv(false)} className="absolute top-4 right-5 text-xl hover:text-gold" aria-label="Close">×</button>
               <p className="eyebrow mb-2">{p.category.replace(/-/g, " ")}</p>
               <h3 className="font-serif text-2xl mb-2">{p.name}</h3>
               <p className="text-[11px] text-cream/40 mb-3">SKU {p.sku} · {p.material}</p>

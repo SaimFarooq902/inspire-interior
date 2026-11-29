@@ -53,10 +53,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="contact" className="bg-[#100B08] border-t border-white/10 pt-16 pb-8 px-6 lg:px-10 text-[#F7F3EE]">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-5 gap-10 mb-14">
+    <footer id="contact" className="bg-[#100B08] border-t border-white/10 pt-16 pb-8 px-5 sm:px-6 lg:px-10 text-[#F7F3EE]">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 mb-14">
         {/* Brand identity */}
-        <div className="md:col-span-1">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link href="/" className="inline-block mb-4">
             <BrandLogoHorizontal variant="gold" withTagline={true} />
           </Link>

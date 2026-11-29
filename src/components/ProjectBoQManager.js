@@ -142,40 +142,40 @@ export default function ProjectBoQManager() {
   return (
     <div className="space-y-10">
       {/* Top Header Strip */}
-      <div className="glass-strong rounded-3xl p-6 lg:p-8 flex flex-wrap items-center justify-between gap-4 border border-[#C5A059]/30">
-        <div>
-          <span className="eyebrow text-gold mb-1 block">Project Schedule</span>
-          <h2 className="font-serif text-3xl text-cream">
-            Multi-Room Bill of Quantities (BoQ)
-          </h2>
-          <p className="text-xs text-cream/70 mt-1 max-w-xl">
-            Consolidate all entrance portals, room doors, bespoke kitchen units, and decorative wall cladding into a unified architectural schedule.
-          </p>
-        </div>
+        <div className="glass-strong rounded-3xl p-5 sm:p-6 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#C5A059]/30">
+          <div>
+            <span className="eyebrow text-gold mb-1 block">Project Schedule</span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-cream">
+              Multi-Room Bill of Quantities (BoQ)
+            </h2>
+            <p className="text-xs text-cream/70 mt-1 max-w-xl">
+              Consolidate all entrance portals, room doors, bespoke kitchen units, and decorative wall cladding into a unified architectural schedule.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={handleExportCSV}
-            className="btn btn-outline !text-xs !py-2.5 !px-4 tracking-wider uppercase"
-          >
-            Export CSV / Excel
-          </button>
-          <Link
-            href="/calculator"
-            className="btn btn-gold !text-xs !py-2.5 !px-5 tracking-wider uppercase"
-          >
-            + Add Line Item from Calculator
-          </Link>
-          {boqItems.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
-              onClick={clearBoq}
-              className="text-[11px] text-cream/40 hover:text-red-400 transition-colors ml-2"
+              onClick={handleExportCSV}
+              className="btn btn-outline !text-xs !py-2 !px-3.5 sm:!py-2.5 sm:!px-4 tracking-wider uppercase"
             >
-              Clear Schedule
+              Export CSV / Excel
             </button>
-          )}
+            <Link
+              href="/calculator"
+              className="btn btn-gold !text-xs !py-2 !px-4 sm:!py-2.5 sm:!px-5 tracking-wider uppercase"
+            >
+              + Add Line Item
+            </Link>
+            {boqItems.length > 0 && (
+              <button
+                onClick={clearBoq}
+                className="text-[11px] text-cream/40 hover:text-red-400 transition-colors ml-1"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
-      </div>
 
       {/* Room Filters */}
       {rooms.length > 1 && (
@@ -185,11 +185,10 @@ export default function ProjectBoQManager() {
           </span>
           <button
             onClick={() => setFilterRoom("all")}
-            className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${
-              filterRoom === "all"
+            className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${filterRoom === "all"
                 ? "border-gold bg-gold/15 text-gold"
                 : "border-white/10 hover:border-white/30 text-cream/70"
-            }`}
+              }`}
           >
             All Rooms ({boqItems.length})
           </button>
@@ -197,11 +196,10 @@ export default function ProjectBoQManager() {
             <button
               key={r}
               onClick={() => setFilterRoom(r)}
-              className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${
-                filterRoom === r
+              className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${filterRoom === r
                   ? "border-gold bg-gold/15 text-gold"
                   : "border-white/10 hover:border-white/30 text-cream/70"
-              }`}
+                }`}
             >
               {r} ({boqItems.filter((i) => (i.room || "General Scope") === r).length})
             </button>

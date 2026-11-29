@@ -1,0 +1,91 @@
+/* Inspire Interiors — Universal Responsive & Polish Layer */
+
+:root {
+  --espresso: #17110E;
+  --chocolate: #241912;
+  --gold: #C5A059;
+  --champagne: #E8C995;
+  --cream: #F7F3EE;
+}
+
+/* Prevent any horizontal page overflow */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fluid responsive text wrapping */
+h1, h2, h3, h4, .display {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-wrap: balance;
+}
+
+p, span, a, label {
+  overflow-wrap: break-word;
+}
+
+/* Ensure images and media never breach containers */
+img, video, iframe, svg, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mobile-friendly table wrappers */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Header utility bar text ellipsis safety */
+.header-utility-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Touch targets and tap improvements for mobile */
+@media (max-width: 768px) {
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  .btn {
+    min-height: 42px;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .display {
+    line-height: 1.15;
+  }
+}
+
+/* Tiny screen adjustments (320px - 380px) */
+@media (max-width: 380px) {
+  .btn {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    font-size: 0.68rem !important;
+  }
+  .eyebrow {
+    font-size: 0.6rem !important;
+    letter-spacing: 0.18em !important;
+  }
+}
+
+/* Perspective container fix for 3D visualizer on iOS Safari */
+.perspective-container {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}

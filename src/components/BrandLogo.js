@@ -123,14 +123,14 @@ export function BrandLogoHorizontal({ className = "h-10", variant = "gold", with
   const subColor = variant === "dark" ? "text-[#81766B]" : "text-[#C5A059]/90";
 
   return (
-    <div className={`inline-flex items-center gap-3.5 group select-none ${className}`}>
-      <BrandMonogram className="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform duration-300" variant={variant} />
-      <div className="flex flex-col justify-center leading-tight">
-        <span className={`font-serif text-xl tracking-[0.06em] font-medium uppercase ${textColor}`}>
+    <div className={`inline-flex items-center gap-2.5 sm:gap-3.5 group select-none max-w-full ${className}`}>
+      <BrandMonogram className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform duration-300" variant={variant} />
+      <div className="flex flex-col justify-center leading-none min-w-0">
+        <span className={`font-serif text-base sm:text-lg lg:text-xl tracking-[0.05em] sm:tracking-[0.06em] font-medium uppercase truncate whitespace-nowrap ${textColor}`}>
           INSPIRE INTERIORS
         </span>
         {withTagline && (
-          <span className={`text-[8.5px] tracking-[0.32em] uppercase font-semibold ${subColor}`}>
+          <span className={`hidden sm:block text-[7.5px] lg:text-[8.5px] tracking-[0.25em] lg:tracking-[0.32em] uppercase font-semibold mt-1 truncate whitespace-nowrap ${subColor}`}>
             Architectural Woodwork &amp; Bespoke Living
           </span>
         )}

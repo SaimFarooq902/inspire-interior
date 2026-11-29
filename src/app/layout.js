@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./premium.css";
+import "./responsive-fix.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { StoreProvider } from "@/components/StoreProvider";

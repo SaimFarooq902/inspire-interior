@@ -22,7 +22,7 @@ export default async function ShopPage({ searchParams }) {
       <div className="max-w-7xl mx-auto">
         <div className="mb-10">
           <p className="eyebrow mb-3">Inspire Interiors</p>
-          <h1 className="display text-4xl md:text-6xl">{title}</h1>
+          <h1 className="display text-3xl sm:text-4xl md:text-6xl">{title}</h1>
         </div>
         <div className="flex gap-2 flex-wrap mb-10">
           <Link href="/shop" className={`glass rounded-full px-5 py-2 text-xs tracking-[.15em] uppercase transition-all ${!category && !tag ? "text-gold border-gold/60" : "hover:border-gold"}`}>All</Link>

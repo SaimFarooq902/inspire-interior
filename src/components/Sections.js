@@ -29,7 +29,7 @@ export function Hero({ hero, categories }) {
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full flex flex-col lg:grid lg:grid-cols-[1.2fr_.8fr] gap-8 md:gap-12 items-center pt-24 pb-20 md:pt-32 md:pb-40">
         <div>
           <p className={`eyebrow glass inline-block px-4 py-2 rounded-full mb-6 transition-all duration-700 ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>✦ {hero.hero_eyebrow}</p>
-          <h1 className="display text-5xl md:text-7xl mb-6">
+          <h1 className="display text-4xl sm:text-5xl md:text-7xl mb-6">
             {titleLines.map((line, i) => (
               <span key={i} className={`block transition-all duration-1000 ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${.15 + i * .15}s` }}>
                 {i === titleLines.length - 1 ? <em className="gold-text not-italic">{line}</em> : line}
@@ -72,8 +72,8 @@ export function Hero({ hero, categories }) {
 
 export function CategoryStrip({ categories }) {
   return (
-    <section className="relative z-20 -mt-16 md:-mt-28 px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto glass-strong rounded-3xl p-4 md:p-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 shadow-2xl">
+    <section className="relative z-20 -mt-16 md:-mt-28 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto glass-strong rounded-3xl p-3 sm:p-4 md:p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 shadow-2xl">
         {categories.map(c => (
           <Link key={c.id} href={`/shop?category=${c.slug}`}
             className="group relative rounded-2xl overflow-hidden aspect-[3/4] border border-white/10 hover:border-gold transition-all duration-500">

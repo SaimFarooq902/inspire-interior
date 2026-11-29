@@ -47,8 +47,23 @@ function CommandCenter() {
         </div>
       </aside>
 
-      <main className="flex-1 p-6 lg:p-10">
-        <div className="flex items-center justify-between mb-8">
+      <main className="flex-1 p-4 sm:p-6 lg:p-10 min-w-0 overflow-x-hidden">
+        {/* Mobile module navigation pill selector */}
+        <div className="md:hidden mb-6 flex overflow-x-auto gap-2 pb-2 no-scrollbar border-b border-white/10">
+          {modules.map(([key, label]) => (
+            <button
+              key={key}
+              onClick={() => setView(key)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs transition-all ${
+                view === key ? "bg-gold text-espresso font-semibold" : "glass text-cream/70"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <h1 className="display text-3xl capitalize">{modules.find(m => m[0] === view)?.[1] || view}</h1>
           <div className="flex items-center gap-3">
             {["leads", "quotations", "orders"].includes(view) && (

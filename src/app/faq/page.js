@@ -42,10 +42,10 @@ export default function FAQPage() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-12 text-center">
           <p className="eyebrow text-gold mb-2">Architectural Clarity</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream tracking-tight">
             Frequently Asked <em className="gold-text not-italic">Questions</em>
           </h1>
-          <p className="text-sm md:text-base text-cream/70 mt-3 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-base text-cream/70 mt-3 max-w-xl mx-auto">
             Everything you need to know about our timber selection, climate engineering, laser site surveys, and turnkey joinery execution.
           </p>
         </div>
