@@ -17,7 +17,7 @@ export function Hero({ hero, categories }) {
   const titleLines = (hero.hero_title || "").split("\n");
 
   return (
-    <section className="relative min-h-[70vh] md:min-h-[92vh] flex items-center overflow-hidden">
+    <section className="home-hero relative min-h-[70vh] md:min-h-[92vh] flex items-center overflow-hidden">
       {/* Cinematic background */}
       <div className="absolute inset-0" style={{ transform: `translateY(${offset}px)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,14 +94,14 @@ export function CategoryStrip({ categories }) {
 
 export function ServicesStrip({ services }) {
   return (
-    <section className="px-6 lg:px-10 py-20 bg-cream text-espresso">
+    <section className="px-6 lg:px-10 py-20 bg-[#0D0705] text-cream">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {services.map(s => (
-          <div key={s.id} className="glass-cream rounded-2xl p-6 flex gap-4 items-start card-hover">
-            <span className="w-11 h-11 shrink-0 rounded-full bg-espresso text-gold flex items-center justify-center">
+          <div key={s.id} className="glass rounded-2xl p-6 flex gap-4 items-start card-hover">
+            <span className="w-11 h-11 shrink-0 rounded-full border border-champagne/35 bg-[#2B1810]/70 text-champagne flex items-center justify-center">
               <Icon name={s.icon} className="w-5 h-5" />
             </span>
-            <div><p className="font-serif text-lg">{s.title}</p><p className="text-sm text-espresso/60 mt-1">{s.desc}</p></div>
+            <div><p className="font-serif text-lg text-cream">{s.title}</p><p className="text-sm text-cream/60 mt-1">{s.desc}</p></div>
           </div>
         ))}
       </div>
@@ -147,6 +147,15 @@ export function Countdown({ endsAt }) {
     return () => clearInterval(t);
   }, [endsAt]);
   if (!left) return null;
-  const box = (v, l) => <div className="glass rounded-xl px-3 py-2 min-w-[56px] text-center"><p className="font-serif text-xl text-champagne">{String(v).padStart(2, "0")}</p><p className="text-[9px] tracking-[.2em] uppercase text-cream/50">{l}</p></div>;
-  return <div className="flex gap-2">{[box(left.d, "Days"), box(left.h, "Hrs"), box(left.m, "Min"), box(left.s, "Sec")]}</div>;
+  const units = [["Days", left.d], ["Hrs", left.h], ["Min", left.m], ["Sec", left.s]];
+  return (
+    <div className="flex flex-wrap gap-2">
+      {units.map(([label, value]) => (
+        <div key={label} className="glass rounded-xl px-3 py-2 min-w-[56px] text-center">
+          <p className="font-serif text-xl text-champagne">{String(value).padStart(2, "0")}</p>
+          <p className="text-[9px] tracking-[.2em] uppercase text-cream/50">{label}</p>
+        </div>
+      ))}
+    </div>
+  );
 }

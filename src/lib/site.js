@@ -4,8 +4,8 @@ export const SITE = {
   tagline: "Architectural Woodwork & Bespoke Living",
   established: 2009,
   address: "Al Quoz Industrial 3, Dubai, UAE",
-  phone: "+971 4 000 0000",
-  whatsapp: "+97140000000",
+  phone: "+966501967501",
+  whatsapp: "+966501967501",
   email: "hello@inspireinteriors.ae",
   emirates: [
     "Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function BoQPage() {
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="boq-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <ProjectBoQManager />
       </div>

@@ -1,7 +1,7 @@
 const { PrismaClient } = require("@prisma/client");
 const p = new PrismaClient();
 (async () => {
-  const tables = ["product","category","banner","project","socialPost","siteContent","material","landingPage"];
+  const tables = ["product", "category", "banner", "project", "socialPost", "siteContent", "material", "landingPage"];
   for (const t of tables) {
     try {
       const rows = await p[t].findMany();

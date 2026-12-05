@@ -9,7 +9,7 @@ export default function ContactClient({ info }) {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const submit = async (kind) => async (e) => {
+  const submit = (kind) => async (e) => {
     e.preventDefault();
     setBusy(true);
     const f = Object.fromEntries(new FormData(e.target));
@@ -23,20 +23,20 @@ export default function ContactClient({ info }) {
   };
 
   return (
-    <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12">
+    <div className="contact-page__content grid lg:grid-cols-[1fr_1.1fr] gap-12">
       {/* Info column */}
       <div className="space-y-8">
         <div className="glass rounded-3xl p-8">
           <p className="eyebrow mb-4">Reach the Atelier</p>
           <dl className="space-y-4 text-sm">
-            <div><dt className="text-cream/45 text-xs tracking-[.2em] uppercase">Phone</dt><dd className="mt-0.5">{info.phone || "+971 4 000 0000"}</dd></div>
+            <div><dt className="text-cream/45 text-xs tracking-[.2em] uppercase">Phone</dt><dd className="mt-0.5">{info.phone || "+966501967501"}</dd></div>
             <div><dt className="text-cream/45 text-xs tracking-[.2em] uppercase">Email</dt><dd className="mt-0.5">{info.email || "hello@inspireinteriors.ae"}</dd></div>
             <div><dt className="text-cream/45 text-xs tracking-[.2em] uppercase">Workshop & Showroom</dt><dd className="mt-0.5">{info.address || "Al Quoz Industrial 3, Dubai, UAE"}</dd></div>
             <div><dt className="text-cream/45 text-xs tracking-[.2em] uppercase">Hours</dt><dd className="mt-0.5">Sat–Thu 9:00–19:00 · Fri closed</dd></div>
           </dl>
-          <a href={`https://wa.me/${(info.phone || "+97140000000").replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="btn btn-gold w-full mt-6">WhatsApp Us</a>
+          <a href="https://wa.me/966501967501" target="_blank" rel="noreferrer" className="btn btn-gold w-full mt-6">WhatsApp Us</a>
         </div>
-        <div className="glass rounded-3xl overflow-hidden">
+        <div className="contact-page__map glass rounded-3xl overflow-hidden">
           <iframe title="Workshop location" className="w-full h-64 grayscale-[.4]" loading="lazy"
             src="https://www.openstreetmap.org/export/embed.html?bbox=55.15%2C25.10%2C55.32%2C25.24&layer=mapnik" />
         </div>

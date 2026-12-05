@@ -4,12 +4,26 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Wood & Material Library — Inspire Interiors" };
 
+const materialImages = {
+  "burma-teak": "/products/palladio-walnut-main-door.jpg",
+  "american-walnut": "/products/modena-sliding-wardrobe.jpg",
+  "white-oak": "/products/firenze-dining-table.jpg",
+  "ash-wood": "/products/veneto-walk-in-wardrobe.jpg",
+  mahogany: "/products/andalusia-carved-entry-door.jpg",
+  deodar: "/products/catania-executive-desk.jpg",
+  "marine-ply": "/products/milano-matte-kitchen.jpg",
+  hdf: "/products/verona-glass-display-unit.jpg",
+  mdf: "/products/amalfi-interior-design-package.jpg",
+  wpc: "/products/riviera-custom-villa-project.jpg",
+  "natural-veneers": "/products/tivoli-island-kitchen.jpg",
+};
+
 function j(v) { try { return JSON.parse(v || "{}"); } catch { return {}; } }
 
 export default async function MaterialsPage() {
   const materials = await prisma.material.findMany({ orderBy: { sortOrder: "asc" } });
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="materials-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="mb-14 max-w-2xl">
           <p className="eyebrow mb-3">The Material Library</p>
@@ -24,7 +38,12 @@ export default async function MaterialsPage() {
               <article key={m.id} className="glass rounded-3xl overflow-hidden card-hover">
                 <div className="aspect-[16/10] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.image} alt={m.name} loading="lazy" className="zoom-img w-full h-full object-cover" />
+                  <img
+                    src={materialImages[m.slug] || m.image}
+                    alt={m.name}
+                    loading="lazy"
+                    className="zoom-img w-full h-full object-cover"
+                  />
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-2">

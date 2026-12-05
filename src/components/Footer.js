@@ -54,10 +54,10 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="bg-[#100B08] border-t border-white/10 pt-16 pb-8 px-5 sm:px-6 lg:px-10 text-[#F7F3EE]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 mb-14">
+      <div className="footer-grid max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 lg:gap-10 mb-14">
         {/* Brand identity */}
-        <div className="sm:col-span-2 lg:col-span-1">
-          <Link href="/" className="inline-block mb-4">
+        <div className="footer-brand sm:col-span-2 lg:col-span-1 xl:col-span-2 min-w-0">
+          <Link href="/" className="inline-block mb-4 max-w-full">
             <BrandLogoHorizontal variant="gold" withTagline={true} />
           </Link>
           <p className="text-xs text-cream/70 leading-relaxed mt-3">
@@ -69,7 +69,7 @@ export default function Footer() {
               <span className="text-gold">Atelier:</span> Al Quoz Industrial 3, Dubai, UAE
             </p>
             <p className="flex items-center gap-2">
-              <span className="text-gold">Call:</span> +971 4 000 0000 / +92 42 000 0000
+              <span className="text-gold">Call:</span> +966501967501
             </p>
             <p className="flex items-center gap-2">
               <span className="text-gold">Direct:</span> hello@inspireinteriors.ae
@@ -100,7 +100,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://wa.me/97140000000"
+              href="https://wa.me/966501967501"
               target="_blank"
               rel="noreferrer"
               className="glass w-9 h-9 rounded-full flex items-center justify-center hover:border-gold hover:text-gold transition-colors"

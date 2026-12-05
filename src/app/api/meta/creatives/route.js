@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 // Ad Creative Studio — multilingual creative variants for campaigns (en / ar / ur)
-function requireAdmin(req) {
-  return (req.headers.get("cookie") || "").includes("inspire_admin=1") ? null
-    : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
 
 export async function GET(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const campaignId = new URL(req.url).searchParams.get("campaignId");
   const creatives = await prisma.adCreative.findMany({
     where: campaignId ? { campaignId: Number(campaignId) } : {},
@@ -18,7 +15,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const body = await req.json();
   const data = {
     campaignId: body.campaignId ? Number(body.campaignId) : null,
@@ -38,7 +35,7 @@ export async function POST(req) {
 }
 
 export async function PATCH(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const body = await req.json();
   const id = Number(body.id);
   const data = {};
@@ -51,7 +48,7 @@ export async function PATCH(req) {
 }
 
 export async function DELETE(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const id = Number(new URL(req.url).searchParams.get("id"));
   await prisma.adCreative.delete({ where: { id } });
   return NextResponse.json({ ok: true });

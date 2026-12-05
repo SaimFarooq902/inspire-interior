@@ -95,7 +95,7 @@ export default function ProjectBoQManager() {
         items: boqItems.map((b) => ({
           label: `[${b.room}] ${b.title}`,
           detail: `${b.specs || ""} (Qty: ${b.qty})`,
-          price: (b.unitPriceAED || 0) * (b.qty || 1),
+          pricingConfig: b.pricingConfig ? { ...b.pricingConfig, qty: b.qty || 1 } : null,
         })),
         ...captureAttribution(),
       };
@@ -135,7 +135,7 @@ export default function ProjectBoQManager() {
     msg += `*Indicative BoQ Total: AED ${projectTotalAED.toLocaleString("en")} (${activeCurrency})*\n`;
     msg += `Please review and provide formal site measurement verification.`;
 
-    const url = `https://wa.me/97140000000?text=${encodeURIComponent(msg)}`;
+    const url = `https://wa.me/966501967501?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank");
   };
 
@@ -214,7 +214,7 @@ export default function ProjectBoQManager() {
           <p className="text-sm text-cream/50 max-w-md mx-auto mb-6">
             Configure custom doors, kitchens, and wall panels in our live calculator and click &quot;Add to Project BoQ&quot; to build a room-by-room architectural bill.
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/calculator" className="btn btn-gold text-xs uppercase tracking-wider">
               Launch Live Calculator
             </Link>
@@ -353,7 +353,7 @@ export default function ProjectBoQManager() {
                   required
                   value={clientInfo.phone}
                   onChange={(e) => setClientInfo({ ...clientInfo, phone: e.target.value })}
-                  placeholder="+971 / +92 / +966..."
+                  placeholder="+966501967501"
                   className="field text-xs"
                 />
               </div>

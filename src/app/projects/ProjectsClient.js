@@ -9,15 +9,15 @@ export default function ProjectsClient({ projects }) {
   const shown = cat === "All" ? projects : projects.filter(p => (p.tags || "").toLowerCase().includes(cat.toLowerCase()));
 
   return (
-    <div>
-      <div className="flex flex-wrap gap-2 mb-10">
+    <div className="projects-page__content">
+      <div className="projects-page__filters flex flex-wrap gap-2 mb-10">
         {CATS.map(c => (
           <button key={c} onClick={() => setCat(c)} className={`glass rounded-full px-5 py-2 text-xs tracking-[.15em] uppercase transition-all ${cat === c ? "text-gold border-gold/60" : "hover:border-white/40"}`}>{c}</button>
         ))}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         {shown.map(p => (
-          <article key={p.id} className="glass rounded-3xl overflow-hidden card-hover">
+          <article key={p.id} className="projects-page__card glass rounded-3xl overflow-hidden card-hover">
             <button onClick={() => setLight(p)} className="block w-full relative aspect-[16/10] overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.image} alt={p.title} loading="lazy" className="zoom-img w-full h-full object-cover" />
@@ -42,7 +42,7 @@ export default function ProjectsClient({ projects }) {
       </div>
 
       {light && (
-        <div className="fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-6" onClick={() => setLight(null)}>
+        <div className="projects-page__lightbox fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-6" onClick={() => setLight(null)}>
           <button className="absolute top-5 right-8 text-3xl hover:text-gold" aria-label="Close">×</button>
           <figure className="max-w-5xl w-full" onClick={e => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

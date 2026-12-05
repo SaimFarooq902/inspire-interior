@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function CalculatorPage() {
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="calculator-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="mb-10 max-w-3xl">
           <p className="eyebrow text-gold mb-2">Centralized Pricing Engine</p>

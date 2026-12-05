@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="legal-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-3xl mx-auto space-y-6 text-xs text-cream/75 leading-relaxed">
         <p className="eyebrow text-gold">Legal Documentation</p>
         <h1 className="font-serif text-3xl md:text-4xl text-cream tracking-tight">Terms of Custom Order</h1>

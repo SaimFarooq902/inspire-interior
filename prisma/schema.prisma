@@ -24,6 +24,9 @@ model Product {
   newArrival  Boolean  @default(false)
   active      Boolean  @default(true)
   regions     String   @default("[\"uae\",\"pk\",\"intl\"]") // availability by region code
+  trackInventory Boolean @default(false)
+  stockQuantity  Int      @default(0)
+  lowStockThreshold Int   @default(5)
   createdAt   DateTime @default(now())
   cartItems   CartItem[]
   orderItems  OrderItem[]
@@ -110,6 +113,7 @@ model CartItem {
   productId Int
   qty       Int      @default(1)
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
   product   Product  @relation(fields: [productId], references: [id])
   @@unique([sessionId, productId])
 }
@@ -151,6 +155,7 @@ model Order {
   production ProductionJob?
   payments   Payment[]
   customer   Customer? @relation(fields: [customerId], references: [id])
+  customerNotifications CustomerNotification[]
 }
 
 model OrderItem {
@@ -169,7 +174,19 @@ model AdminUser {
   username  String @unique
   password  String
   role      String @default("super")
+  mustChangePassword Boolean @default(true)
   createdAt DateTime @default(now())
+  sessions  AdminSession[]
+}
+
+model AdminSession {
+  id        Int      @id @default(autoincrement())
+  adminUserId Int
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  @@index([adminUserId, expiresAt])
 }
 
 model Customer {
@@ -184,6 +201,32 @@ model Customer {
   reviews      Review[]
   quotes       Quotation[]
   tickets      SupportTicket[]
+  sessions     CustomerSession[]
+  notifications CustomerNotification[]
+}
+
+model CustomerSession {
+  id        Int      @id @default(autoincrement())
+  customerId Int
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  customer  Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  @@index([customerId, expiresAt])
+}
+
+model CustomerNotification {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  orderId    Int?
+  kind       String   @default("message")
+  title      String
+  message    String
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  order      Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  @@index([customerId, createdAt])
 }
 
 model Address {
@@ -361,6 +404,30 @@ model AuditLog {
   action    String
   detail    String   @default("")
   createdAt DateTime @default(now())
+}
+
+model SiteEvent {
+  id        Int      @id @default(autoincrement())
+  sessionId String
+  kind      String
+  path      String   @default("")
+  source    String   @default("")
+  device    String   @default("")
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([sessionId, createdAt])
+}
+
+model AdminNotification {
+  id        Int      @id @default(autoincrement())
+  eventKey  String   @unique
+  kind      String
+  title     String
+  detail    String   @default("")
+  entityId  Int?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
 }
 
 model Announcement {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 /**
  * Social media performance dashboard — real connected-account data only.
@@ -7,15 +8,10 @@ import { prisma } from "@/lib/prisma";
  * number the UI can't verify is returned as null with an explicit status,
  * never a simulated figure. Website-side metrics come from our own database.
  */
-function requireAdmin(req) {
-  return (req.headers.get("cookie") || "").includes("inspire_admin=1") ? null
-    : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
 const GRAPH = "https://graph.facebook.com/v19.0";
 
 export async function GET(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const since = searchParams.get("since");
   const conn = await prisma.metaConnection.findFirst();

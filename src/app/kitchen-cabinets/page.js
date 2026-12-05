@@ -18,7 +18,7 @@ export default async function KitchenCabinetsPage() {
   });
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="catalog-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
@@ -30,7 +30,7 @@ export default async function KitchenCabinetsPage() {
               Designed around how you cook, gather, and live. Built with moisture-resistant marine-grade carcases, German Blum soft-close mechanics, fluted natural wood island wraps, and Italian polyurethane finishes.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="catalog-page__actions flex gap-3">
             <Link href="/calculator" className="btn btn-gold text-xs">
               Kitchen Price Estimator →
             </Link>

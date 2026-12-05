@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 /**
  * Meta campaign lifecycle — approval workflow enforced server-side.
@@ -8,11 +9,6 @@ import { prisma } from "@/lib/prisma";
  * and never spends money: publishing only happens through the owner's own live
  * Marketing API credentials, and fails honestly if they aren't configured.
  */
-function requireAdmin(req) {
-  return (req.headers.get("cookie") || "").includes("inspire_admin=1") ? null
-    : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
 const JSON_FIELDS = ["cities", "languages", "interests", "customAudiences", "excludedLocations"];
 const NUM_FIELDS = ["minAge", "maxAge", "radiusKm", "dailyBudget", "lifetimeBudget"];
 
@@ -28,14 +24,14 @@ function clean(data) {
 }
 
 export async function GET(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const campaigns = await prisma.metaCampaign.findMany({ orderBy: { createdAt: "desc" }, include: { creatives: true } });
   const scenarios = await prisma.campaignScenario.findMany({ orderBy: { sortOrder: "asc" } });
   return NextResponse.json({ campaigns, scenarios });
 }
 
 export async function POST(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const body = await req.json();
 
   if (body.action === "advance") {
@@ -105,7 +101,7 @@ export async function POST(req) {
 }
 
 export async function PATCH(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const body = await req.json();
   const id = Number(body.id);
   const existing = await prisma.metaCampaign.findUnique({ where: { id } });
@@ -121,7 +117,7 @@ export async function PATCH(req) {
 }
 
 export async function DELETE(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const id = Number(new URL(req.url).searchParams.get("id"));
   const camp = await prisma.metaCampaign.findUnique({ where: { id } });
   if (!camp) return NextResponse.json({ error: "Not found" }, { status: 404 });

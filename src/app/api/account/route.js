@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { clearCustomerSession, createCustomerSession, getCustomerId, setCustomerSessionCookie } from "@/lib/customerAuth";
 
 const EXPOSE = { id: true, name: true, email: true, phone: true, createdAt: true };
 
@@ -19,7 +20,7 @@ export async function POST(req) {
       data: { name, email: email.toLowerCase(), phone: phone || "", password: await bcrypt.hash(password, 10) },
     });
     const res = NextResponse.json({ customer: { id: customer.id, name: customer.name, email: customer.email } });
-    res.cookies.set("inspire_customer", String(customer.id), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30, path: "/" });
+    setCustomerSessionCookie(res, await createCustomerSession(customer.id));
     return res;
   }
 
@@ -30,18 +31,18 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
     }
     const res = NextResponse.json({ customer: { id: customer.id, name: customer.name, email: customer.email } });
-    res.cookies.set("inspire_customer", String(customer.id), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30, path: "/" });
+    setCustomerSessionCookie(res, await createCustomerSession(customer.id));
     return res;
   }
 
   if (action === "logout") {
     const res = NextResponse.json({ ok: true });
-    res.cookies.set("inspire_customer", "", { maxAge: 0, path: "/" });
+    await clearCustomerSession(req, res);
     return res;
   }
 
   if (action === "update") {
-    const id = Number(req.headers.get("x-customer-id"));
+    const id = await getCustomerId(req);
     if (!id) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
     const data = {};
     if (body.name) data.name = body.name;
@@ -55,13 +56,16 @@ export async function POST(req) {
 }
 
 export async function GET(req) {
-  const { searchParams } = new URL(req.url);
-  const cookie = req.headers.get("cookie") || "";
-  const m = cookie.match(/inspire_customer=(\d+)/);
-  if (!m) return NextResponse.json({ customer: null });
+  const id = await getCustomerId(req);
+  if (!id) return NextResponse.json({ customer: null });
   const customer = await prisma.customer.findUnique({
-    where: { id: Number(m[1]) },
-    select: { id: true, name: true, email: true, phone: true, createdAt: true, addresses: true, orders: { orderBy: { createdAt: "desc" } }, quotes: true, tickets: true },
+    where: { id },
+    select: {
+      id: true, name: true, email: true, phone: true, createdAt: true, addresses: true,
+      orders: { orderBy: { createdAt: "desc" }, include: { items: true } },
+      quotes: { orderBy: { createdAt: "desc" } },
+      tickets: { orderBy: { createdAt: "desc" } },
+    },
   });
   if (!customer) return NextResponse.json({ customer: null });
   return NextResponse.json({ customer });

@@ -11,7 +11,9 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MetaPixel from "@/components/MetaPixel";
 import PixelConsent from "@/components/PixelConsent";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { prisma } from "@/lib/prisma";
+import { headers } from "next/headers";
 
 export const metadata = {
   title: "INSPIRE INTERIORS — Architectural Woodwork & Bespoke Living",
@@ -26,13 +28,20 @@ export default async function RootLayout({ children }) {
   let announcements = [];
   let phone = "";
   let pixelId = "";
-  try {
-    announcements = await prisma.announcement.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } });
-    const rows = await prisma.siteContent.findMany({ where: { key: "phone" } });
-    phone = rows[0]?.value || "";
-    const conn = await prisma.metaConnection.findFirst();
-    pixelId = conn?.pixelId || process.env.META_PIXEL_ID || "";
-  } catch { }
+  let maintenanceMode = false;
+  const currentPath = headers().get("x-current-path") || "/";
+  const isAdminRoute = currentPath.startsWith("/admin");
+  if (!isAdminRoute) {
+    try {
+      announcements = await prisma.announcement.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } });
+      const rows = await prisma.siteContent.findMany({ where: { key: "phone" } });
+      phone = rows[0]?.value || "";
+      const conn = await prisma.metaConnection.findFirst();
+      pixelId = conn?.pixelId || process.env.META_PIXEL_ID || "";
+      const maintenance = await prisma.siteContent.findUnique({ where: { key: "maintenanceMode" }, select: { value: true } });
+      maintenanceMode = maintenance?.value === "true";
+    } catch { }
+  }
   return (
     <html lang="en">
       <head>
@@ -40,18 +49,31 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <StoreProvider>
-          <AnnouncementBar announcements={announcements} />
-          <Header />
-          <ScrollReveal />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <SearchOverlay />
-          <Toasts />
-          <PopupCampaign />
-          <WhatsAppButton phone={phone} />
-          <PixelConsent />
-          <MetaPixel pixelId={pixelId} />
+          {isAdminRoute ? children : maintenanceMode ? (
+            <main className="min-h-screen bg-[#17110E] text-[#F7F3EE] flex items-center justify-center px-6 text-center">
+              <section className="max-w-xl">
+                <p className="text-xs tracking-[.25em] uppercase text-[#C5A059] mb-4">INSPIRE INTERIORS</p>
+                <h1 className="font-serif text-4xl mb-4">We’ll be back shortly</h1>
+                <p className="text-cream/65">Our website is temporarily undergoing scheduled maintenance. Please check back soon.</p>
+              </section>
+            </main>
+          ) : (
+            <>
+              <AnnouncementBar announcements={announcements} />
+              <Header announcements={announcements} />
+              <ScrollReveal />
+              <main className="min-h-screen">{children}</main>
+              <Footer />
+              <CartDrawer />
+              <SearchOverlay />
+              <Toasts />
+              <PopupCampaign />
+              <WhatsAppButton phone={phone} />
+              <PixelConsent />
+              <MetaPixel pixelId={pixelId} />
+              <AnalyticsTracker />
+            </>
+          )}
         </StoreProvider>
       </body>
     </html>

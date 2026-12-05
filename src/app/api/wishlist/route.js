@@ -17,7 +17,11 @@ export async function GET() {
 }
 
 export async function POST(req) {
-  const { productId } = await req.json();
+  const body = await req.json();
+  const productId = Number(body?.productId);
+  if (!Number.isInteger(productId) || productId <= 0) {
+    return NextResponse.json({ error: "Invalid product" }, { status: 400 });
+  }
   const sid = await getSessionId();
   const existing = await prisma.wishlistItem.findUnique({
     where: { sessionId_productId: { sessionId: sid, productId } },
@@ -26,6 +30,14 @@ export async function POST(req) {
     await prisma.wishlistItem.delete({ where: { id: existing.id } });
     return NextResponse.json({ ok: true, added: false });
   }
-  await prisma.wishlistItem.create({ data: { sessionId: sid, productId } });
+  try {
+    await prisma.wishlistItem.create({ data: { sessionId: sid, productId } });
+  } catch (error) {
+    if (error?.code === "P2002") {
+      await prisma.wishlistItem.deleteMany({ where: { sessionId: sid, productId } });
+      return NextResponse.json({ ok: true, added: false });
+    }
+    throw error;
+  }
   return NextResponse.json({ ok: true, added: true });
 }

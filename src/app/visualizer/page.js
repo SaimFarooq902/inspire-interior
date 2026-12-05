@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function VisualizerPage() {
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="visualizer-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
@@ -20,7 +20,7 @@ export default function VisualizerPage() {
               Experience the visual depth of hand-rubbed timber grains, CNC fluting, brass line inlays, and luxury pulls. Touch and drag to rotate in spatial 3D perspective.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <Link href="/calculator" className="btn btn-outline text-xs">
               Live Price Calculator →
             </Link>

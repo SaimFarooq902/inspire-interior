@@ -69,6 +69,21 @@ export default function LivePriceCalculator() {
       qty,
       unitPriceAED: calculation.breakdownAED.unitTotal,
       category,
+      pricingConfig: {
+        model: "architectural",
+        category,
+        width,
+        height,
+        thicknessCm,
+        unit,
+        woodSpeciesId,
+        coreTypeId,
+        finishId,
+        hardwareId,
+        frameId,
+        installationId,
+        qty,
+      },
       notes: `${calculation.selections.core} · ${calculation.selections.frame} · ${calculation.selections.installation}`,
     });
   };
@@ -89,7 +104,7 @@ export default function LivePriceCalculator() {
       `• Indicative Total: ${calculation.pricing.formattedTotalPrice}\n\n` +
       `Please confirm material availability and schedule site measurement.`
     );
-    window.open(`https://wa.me/97140000000?text=${text}`, "_blank");
+    window.open(`https://wa.me/966501967501?text=${text}`, "_blank");
   };
 
   return (

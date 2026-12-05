@@ -15,6 +15,10 @@ export default function AnnouncementBar({ announcements }) {
   }, [items.length]);
 
   const current = items[idx];
+  const close = () => {
+    setClosed(true);
+    window.dispatchEvent(new Event("inspire-announcement-dismiss"));
+  };
   useEffect(() => {
     if (!current?.endsAt) return setLeft(null);
     const tick = () => setLeft(Math.max(0, new Date(current.endsAt) - Date.now()));
@@ -28,12 +32,17 @@ export default function AnnouncementBar({ announcements }) {
 
   return (
     <div className="bg-gold text-espresso text-[11px] tracking-[.14em] uppercase relative z-[55]">
-      <div className="max-w-7xl mx-auto px-10 h-9 flex items-center justify-center gap-3">
-        <span className="truncate">{current.text}</span>
-        {current.countdown && left != null && <span className="font-semibold whitespace-nowrap">— ends in {dh(left)}</span>}
+      <div className="max-w-7xl mx-auto px-10 sm:px-6 min-h-9 py-1 flex items-center justify-center gap-x-3 gap-y-1">
+        <div className="announcement-ticker min-w-0 flex-1" aria-label={current.text}>
+          <div className="announcement-ticker__track">
+            <span>{current.text}</span>
+            <span aria-hidden="true">{current.text}</span>
+          </div>
+        </div>
+        {current.countdown && left != null && <span className="hidden sm:inline font-semibold whitespace-nowrap">— ends in {dh(left)}</span>}
         {current.ctaText && <Link href={current.ctaHref || "/shop"} className="underline underline-offset-2 hover:opacity-70 whitespace-nowrap">{current.ctaText} →</Link>}
       </div>
-      <button onClick={() => setClosed(true)} className="absolute right-3 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100" aria-label="Dismiss">✕</button>
+      <button onClick={close} className="absolute right-3 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100" aria-label="Dismiss">✕</button>
     </div>
   );
 }

@@ -123,14 +123,17 @@ export function BrandLogoHorizontal({ className = "h-10", variant = "gold", with
   const subColor = variant === "dark" ? "text-[#81766B]" : "text-[#C5A059]/90";
 
   return (
-    <div className={`inline-flex items-center gap-2.5 sm:gap-3.5 group select-none max-w-full ${className}`}>
+    <div className={`brand-logo-horizontal grid grid-cols-[32px_minmax(0,1fr)] items-center gap-2.5 sm:gap-3.5 group select-none flex-1 min-w-0 ${className}`}>
       <BrandMonogram className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform duration-300" variant={variant} />
       <div className="flex flex-col justify-center leading-none min-w-0">
-        <span className={`font-serif text-base sm:text-lg lg:text-xl tracking-[0.05em] sm:tracking-[0.06em] font-medium uppercase truncate whitespace-nowrap ${textColor}`}>
+        <span
+          className={`header-brand-name font-serif text-base sm:text-lg lg:text-xl tracking-[0.04em] sm:tracking-[0.05em] font-medium uppercase whitespace-nowrap ${textColor}`}
+          style={{ display: "block", width: "100%", maxWidth: "none", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}
+        >
           INSPIRE INTERIORS
         </span>
         {withTagline && (
-          <span className={`hidden sm:block text-[7.5px] lg:text-[8.5px] tracking-[0.25em] lg:tracking-[0.32em] uppercase font-semibold mt-1 truncate whitespace-nowrap ${subColor}`}>
+          <span className={`header-brand-tagline hidden sm:block text-[7.5px] lg:text-[8.5px] tracking-[0.25em] lg:tracking-[0.32em] uppercase font-semibold mt-1 whitespace-nowrap ${subColor}`}>
             Architectural Woodwork &amp; Bespoke Living
           </span>
         )}

@@ -24,7 +24,7 @@ function walk(dir) {
 (async () => {
   const rows = [];
   const prod = await p.product.findMany({ select: { slug: true, image: true, gallery: true } });
-  prod.forEach((x) => { rows.push(x.image); try { JSON.parse(x.gallery || "[]").forEach((g) => rows.push(g)); } catch {} });
+  prod.forEach((x) => { rows.push(x.image); try { JSON.parse(x.gallery || "[]").forEach((g) => rows.push(g)); } catch { } });
   const ban = await p.banner.findMany({ select: { image: true } });
   ban.forEach((x) => x.image && rows.push(x.image));
   const cat = await p.category.findMany({ select: { image: true } });
@@ -41,6 +41,6 @@ function walk(dir) {
   walk("src");
   console.log("DB image paths checked: " + checked);
   if (missing.size === 0) console.log("ALL IMAGE REFERENCES RESOLVE ✔");
-  else { console.log("MISSING:"); [...missing].forEach((m) => console.log("  " + m)); }
+  else { console.log("MISSING:");[...missing].forEach((m) => console.log("  " + m)); }
   await p.$disconnect();
 })();

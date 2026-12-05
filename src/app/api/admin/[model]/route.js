@@ -1,11 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-
-// Server-side admin session guard for every admin API call.
-function requireAdmin(req) {
-  const ok = (req.headers.get("cookie") || "").includes("inspire_admin=1");
-  return ok ? null : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
+import { getAdminUser, requireAdmin } from "@/lib/adminAuth";
 
 const models = {
   products: prisma.product,
@@ -51,32 +46,55 @@ function coerce(model, data) {
 }
 
 export async function GET(req, { params }) {
-  const denied = requireAdmin(req);
+  const denied = await requireAdmin(req, ["super", "staff"]);
   if (denied) return denied;
   if (!models[params.model]) return NextResponse.json({ error: "Unknown model" }, { status: 404 });
-  const rows = await models[params.model].findMany({ take: 500 });
+  const admin = await getAdminUser(req);
+  if (admin.role === "staff" && !["orders", "customers", "leads"].includes(params.model)) {
+    return NextResponse.json({ error: "This staff role cannot view that record type" }, { status: 403 });
+  }
+  const rows = params.model === "customers"
+    ? await prisma.customer.findMany({
+      take: 500,
+      orderBy: { createdAt: "desc" },
+      select: { id: true, name: true, email: true, phone: true, createdAt: true },
+    })
+    : params.model === "orders"
+      ? await prisma.order.findMany({
+        take: 500,
+        orderBy: { createdAt: "desc" },
+        include: { items: true, production: { include: { updates: { orderBy: { createdAt: "asc" } } } } },
+      })
+    : await models[params.model].findMany({ take: 500 });
   return NextResponse.json({ rows });
 }
 
 export async function POST(req, { params }) {
-  const denied = requireAdmin(req);
+  const denied = await requireAdmin(req, ["super", "staff"]);
   if (denied) return denied;
+  const admin = await getAdminUser(req);
   const m = models[params.model];
   if (!m) return NextResponse.json({ error: "Unknown model" }, { status: 404 });
   const data = coerce(params.model, await req.json());
+  if (admin.role === "staff" && (params.model !== "leads" || data.action !== "note")) {
+    return NextResponse.json({ error: "This staff role cannot create that record" }, { status: 403 });
+  }
 
   // Lead CRM follow-up log (stage history)
   if (params.model === "leads" && data.action === "note") {
-    const ev = await prisma.leadEvent.create({ data: { leadId: Number(data.leadId), stage: String(data.stage || "note"), note: String(data.note || ""), actor: "admin" } });
+    const ev = await prisma.leadEvent.create({ data: { leadId: Number(data.leadId), stage: String(data.stage || "note"), note: String(data.note || ""), actor: admin.username } });
+    await prisma.auditLog.create({ data: { actor: admin.username, action: "lead_note_added", detail: `leadId=${data.leadId}` } });
     return NextResponse.json({ ok: true, event: ev });
   }
   if (params.model === "content") {
     const row = await m.upsert({ where: { key: data.key }, update: { value: data.value }, create: data });
+    await prisma.auditLog.create({ data: { actor: admin.username, action: "content_updated", detail: String(data.key || "").slice(0, 100) } });
     return NextResponse.json({ row });
   }
   if (params.model === "orders") {
     const { id, ...rest } = data;
     const row = await m.update({ where: { id: Number(id) }, data: rest });
+    await prisma.auditLog.create({ data: { actor: admin.username, action: "order_updated", detail: `${row.number} ${rest.status ? `status=${rest.status}` : ""}`.trim() } });
     // mirror status changes into production workflow
     if (rest.status) {
       const job = await prisma.productionJob.findUnique({ where: { orderId: Number(id) } });
@@ -85,17 +103,73 @@ export async function POST(req, { params }) {
     return NextResponse.json({ row });
   }
   const row = await m.create({ data });
+  await prisma.auditLog.create({ data: { actor: admin.username, action: `${params.model}_created`, detail: `id=${row.id}` } });
   return NextResponse.json({ row });
 }
 
 export async function PATCH(req, { params }) {
-  const denied = requireAdmin(req);
+  const denied = await requireAdmin(req, ["super", "staff"]);
   if (denied) return denied;
+  const admin = await getAdminUser(req);
   const m = models[params.model];
   if (!m) return NextResponse.json({ error: "Unknown model" }, { status: 404 });
   const body = await req.json();
+  if (admin.role === "staff") {
+    const allowedFields = params.model === "orders" ? ["id", "status", "adminNotes"] : params.model === "leads" ? ["id", "status"] : [];
+    if (!allowedFields.length || Object.keys(body).some(field => !allowedFields.includes(field))) {
+      return NextResponse.json({ error: "This staff role cannot change those fields" }, { status: 403 });
+    }
+    if (params.model === "orders" && body.status !== undefined && !["new", "confirmed", "measurement", "production", "finishing", "quality", "dispatched", "delivered", "cancelled"].includes(body.status)) {
+      return NextResponse.json({ error: "Invalid order status" }, { status: 400 });
+    }
+    if (params.model === "leads" && body.status !== undefined && !["new", "contacted", "qualified", "consultation", "quotation_sent", "negotiation", "won", "lost"].includes(body.status)) {
+      return NextResponse.json({ error: "Invalid lead status" }, { status: 400 });
+    }
+  }
   const { id, ...data } = coerce(params.model, body);
+  const previousOrder = params.model === "orders"
+    ? await prisma.order.findUnique({
+      where: { id: Number(id) },
+      select: { id: true, number: true, customerId: true, status: true },
+    })
+    : null;
+  const previousRow = params.model !== "orders"
+    ? await m.findUnique({ where: { id: Number(id) } })
+    : null;
   const row = await m.update({ where: { id: Number(id) }, data });
+  await prisma.auditLog.create({ data: { actor: admin.username, action: `${params.model}_updated`, detail: `id=${row.id}` } });
+  if (previousOrder?.customerId && data.status && data.status !== previousOrder.status) {
+    const statusLabel = String(data.status).replace(/[-_]/g, " ");
+    await prisma.customerNotification.create({
+      data: {
+        customerId: previousOrder.customerId,
+        orderId: previousOrder.id,
+        kind: "order_update",
+        title: "Your order has been updated",
+        message: `Order ${previousOrder.number} is now ${statusLabel}. Sign in to your account to see its latest progress.`,
+      },
+    });
+  }
+  if (params.model === "quotations" && previousRow?.customerId && data.status && data.status !== previousRow.status) {
+    await prisma.customerNotification.create({
+      data: {
+        customerId: previousRow.customerId,
+        kind: "quotation_update",
+        title: "Your quotation has been updated",
+        message: `Quotation ${row.ref} is now ${String(data.status).replace(/[-_]/g, " ")}. Sign in to your account to view the latest details.`,
+      },
+    });
+  }
+  if (params.model === "tickets" && previousRow?.customerId && data.reply && data.reply !== previousRow.reply) {
+    await prisma.customerNotification.create({
+      data: {
+        customerId: previousRow.customerId,
+        kind: "support_reply",
+        title: "Support replied to your request",
+        message: `There is a new reply on “${row.subject}”. Sign in to your account to read it.`,
+      },
+    });
+  }
   if (params.model === "quotations" && data.status === "converted" && row.ref) {
     // Convert quotation → order (draft, unpaid, custom commission)
     const seq = (await prisma.order.count()) + 1;
@@ -113,7 +187,7 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(req, { params }) {
-  const denied = requireAdmin(req);
+  const denied = await requireAdmin(req);
   if (denied) return denied;
   const m = models[params.model];
   if (!m) return NextResponse.json({ error: "Unknown model" }, { status: 404 });
@@ -123,5 +197,6 @@ export async function DELETE(req, { params }) {
     await prisma.orderItem.deleteMany({ where: { orderId: id } });
   }
   await m.delete({ where: { id } });
+  await prisma.auditLog.create({ data: { actor: "admin", action: `${params.model}_deleted`, detail: `id=${id}` } });
   return NextResponse.json({ ok: true });
 }

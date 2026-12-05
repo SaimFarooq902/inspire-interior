@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 /**
  * Meta Marketing API bridge for the Admin Command Center.
@@ -7,11 +8,6 @@ import { prisma } from "@/lib/prisma";
  * simulated. Live calls only happen when the owner's own credentials
  * (stored in MetaConnection) are present.
  */
-function requireAdmin(req) {
-  const ok = (req.headers.get("cookie") || "").includes("inspire_admin=1");
-  return ok ? null : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
 async function getConnection() {
   return prisma.metaConnection.findFirst() || prisma.metaConnection.create({ data: { label: "Meta Business (owner account)" } });
 }
@@ -31,7 +27,7 @@ async function graph(path, token, params = {}, method = "GET") {
 
 // GET → connection status + live ad accounts/pages when connected
 export async function GET(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const conn = await getConnection();
   const configured = !!(conn.adAccountId && conn.token);
 
@@ -67,7 +63,7 @@ export async function GET(req) {
 
 // POST → save owner credentials (token stored server-side only), or run a test sync
 export async function POST(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const body = await req.json();
   const conn = await getConnection();
 

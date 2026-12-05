@@ -1,8 +1,11 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 const img = (slug, w = 1200, h = 900) =>
   `https://images.unsplash.com/${slug}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+
+const local = (path) => path;
 
 const products = [
   ["Palladio Walnut Main Door", "doors", 12900, 15900, "photo-1581858726788-62bc3a5a5b5a", "Solid walnut", true, true, false],
@@ -19,7 +22,7 @@ const products = [
   ["Riviera Custom Villa Project", "custom-projects", 120000, null, "photo-1600607687939-ce8a6c25118c", "Bespoke", false, true, true],
 ];
 
-async function main() {
+async function main(initialAdminPassword) {
   await prisma.orderItem.deleteMany();
   await prisma.paymentEvent.deleteMany();
   await prisma.payment.deleteMany();
@@ -71,20 +74,20 @@ async function main() {
         slot: "home", style: "seasonal", title: "The Dubai Season of Craft",
         subtitle: "Up to 30% off signature collections. Limited to the first 50 commissions this season.",
         discount: "30% OFF", ctaText: "Shop the season", ctaHref: "/shop",
-        image: img("photo-1512455177061-36ecf6ea53dc", 1600, 900), video: "",
+        image: local("/products/riviera-custom-villa-project.jpg"), video: "",
         endsAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 21), sortOrder: 0,
       },
       {
         slot: "home", style: "craft", title: "Where Grain Meets Genius",
         subtitle: "Every joint planed, every curve sanded by hand in our Al Quoz atelier.",
         ctaText: "Discover our craft", ctaHref: "/story",
-        image: img("photo-1416339306562-f3d12fefd36f", 1600, 800), sortOrder: 1,
+        image: local("/site/1600585154340-be6161a56a0c.jpg"), sortOrder: 1,
       },
       {
         slot: "home", style: "interior", title: "Interiors That Hold Their Silence",
         subtitle: "",
         ctaText: "Explore the collection", ctaHref: "/shop",
-        image: img("photo-1600566753086-00f18fb6b3ea", 1600, 800), sortOrder: 2,
+        image: local("/products/milano-matte-kitchen.jpg"), sortOrder: 2,
       },
     ],
   });
@@ -116,12 +119,12 @@ async function main() {
 
   await prisma.socialPost.createMany({
     data: [
-      { platform: "instagram", kind: "reel", image: img("photo-1615874959474-d609969a20ea", 600, 750), caption: "Behind the grain — carving the Palladio arch.", link: "https://instagram.com", sortOrder: 0 },
-      { platform: "instagram", kind: "photo", image: img("photo-1600585154340-be6161a56a0c", 600, 750), caption: "Andalusia door, installed in Emirates Hills.", link: "https://instagram.com", sortOrder: 1 },
-      { platform: "facebook", kind: "photo", image: img("photo-1556911220-e15b29be8c8f", 600, 750), caption: "Milano kitchen — final reveal.", link: "https://facebook.com", sortOrder: 2 },
-      { platform: "instagram", kind: "photo", image: img("photo-1600210492486-724fe5c67fb0", 600, 750), caption: "Workshop morning light.", link: "", sortOrder: 3 },
-      { platform: "instagram", kind: "photo", image: img("photo-1615529182904-14819c35db37", 600, 750), caption: "Client-approved. Penthouse lounge.", link: "", sortOrder: 4 },
-      { platform: "facebook", kind: "reel", image: img("photo-1594026112284-02bb6f3352fe", 600, 750), caption: "Glass & brass — Verona in motion.", link: "https://facebook.com", sortOrder: 5 },
+      { platform: "instagram", kind: "reel", image: local("/products/palladio-walnut-main-door.jpg"), caption: "Behind the grain — the Palladio arch.", link: "https://instagram.com", sortOrder: 0 },
+      { platform: "instagram", kind: "photo", image: local("/products/andalusia-carved-entry-door.jpg"), caption: "Andalusia door — architectural entrance.", link: "https://instagram.com", sortOrder: 1 },
+      { platform: "facebook", kind: "photo", image: local("/products/milano-matte-kitchen.jpg"), caption: "Milano kitchen — final reveal.", link: "https://facebook.com", sortOrder: 2 },
+      { platform: "instagram", kind: "photo", image: local("/site/1600585154340-be6161a56a0c.jpg"), caption: "Architectural interior finish.", link: "", sortOrder: 3 },
+      { platform: "instagram", kind: "photo", image: local("/products/riviera-custom-villa-project.jpg"), caption: "Villa lounge & wall detailing.", link: "", sortOrder: 4 },
+      { platform: "facebook", kind: "reel", image: local("/products/verona-glass-display-unit.jpg"), caption: "Glass & brass — Verona details.", link: "https://facebook.com", sortOrder: 5 },
     ],
   });
 
@@ -130,7 +133,7 @@ async function main() {
     hero_title: "Doors & Interiors\nWorth Coming Home To",
     hero_desc: "Inspire Interiors crafts bespoke doors, kitchens, wardrobes and furniture for the UAE's most distinguished homes — designed with you, built by master hands.",
     hero_image: img("photo-1600585154340-be6161a56a0c", 2000, 1200),
-    phone: "+971 4 000 0000",
+    phone: "+966501967501",
     email: "hello@inspireinteriors.ae",
     address: "Al Quoz Industrial 3, Dubai, UAE",
     instagram: "https://instagram.com",
@@ -142,12 +145,12 @@ async function main() {
     await prisma.siteContent.create({ data: { key, value } });
   }
 
-  await prisma.adminUser.create({ data: { username: "admin", password: "inspire2024" } });
+  await prisma.adminUser.create({
+    data: { username: "admin", password: await bcrypt.hash(initialAdminPassword, 12), mustChangePassword: true },
+  });
 
   console.log("Seed complete ✔");
 }
-
-main().finally(() => prisma.$disconnect());
 
 // ---- Phase-2 extension seed (idempotent, appends new tables only) ----
 async function seedExtras() {
@@ -199,14 +202,6 @@ async function seedExtras() {
     });
   }
 
-  const admin = await prisma.adminUser.findUnique({ where: { username: "admin" } });
-  if (admin && admin.password === "inspire2024") {
-    // demo customer (clearly labelled) for testing the account portal
-    if (await prisma.customer.count() === 0) {
-      const c = await prisma.customer.create({ data: { email: "demo@inspiretest.ae", password: "demo1234", name: "Demo Customer (test)", phone: "+971 50 000 0000" } });
-      await prisma.address.create({ data: { customerId: c.id, address: "Villa 12, Emirates Hills", city: "Dubai", emirate: "Dubai", isDefault: true } });
-    }
-  }
   console.log("Seed extras ✔");
 }
 
@@ -216,9 +211,9 @@ async function seedRegional() {
   if (await prisma.region.count() === 0) {
     await prisma.region.createMany({
       data: [
-        { code: "uae", name: "United Arab Emirates", currency: "AED", exchangeRate: 1, vatPercent: 5, whatsapp: "+971500000000", phone: "+971 4 000 0000", email: "uae@inspireinteriors.ae", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 0 },
-        { code: "pk", name: "Pakistan", currency: "PKR", exchangeRate: 75.8, vatPercent: 0, whatsapp: "+923000000000", phone: "+92 42 000 0000", email: "pk@inspireinteriors.ae", languages: JSON.stringify(["en", "ur"]), rtlSupport: false, sortOrder: 1 },
-        { code: "sa", name: "Saudi Arabia", currency: "SAR", exchangeRate: 1.02, vatPercent: 15, whatsapp: "", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 2 },
+        { code: "uae", name: "United Arab Emirates", currency: "AED", exchangeRate: 1, vatPercent: 5, whatsapp: "+966501967501", phone: "+966501967501", email: "uae@inspireinteriors.ae", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 0 },
+        { code: "pk", name: "Pakistan", currency: "PKR", exchangeRate: 75.8, vatPercent: 0, whatsapp: "+966501967501", phone: "+966501967501", email: "pk@inspireinteriors.ae", languages: JSON.stringify(["en", "ur"]), rtlSupport: false, sortOrder: 1 },
+        { code: "sa", name: "Saudi Arabia", currency: "SAR", exchangeRate: 1.02, vatPercent: 15, whatsapp: "+966501967501", phone: "+966501967501", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 2 },
         { code: "qa", name: "Qatar", currency: "QAR", exchangeRate: 0.99, vatPercent: 0, whatsapp: "", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 3 },
         { code: "om", name: "Oman", currency: "OMR", exchangeRate: 0.105, vatPercent: 5, whatsapp: "", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 4 },
         { code: "bh", name: "Bahrain", currency: "BHD", exchangeRate: 0.103, vatPercent: 10, whatsapp: "", languages: JSON.stringify(["en", "ar"]), rtlSupport: true, sortOrder: 5 },
@@ -272,4 +267,21 @@ async function seedRegional() {
   }
   console.log("Seed regional ✔");
 }
-seedRegional().finally(() => prisma.$disconnect());
+async function runSeed() {
+  if (process.env.ALLOW_DESTRUCTIVE_SEED !== "true") {
+    throw new Error("Seed is disabled unless ALLOW_DESTRUCTIVE_SEED=true is explicitly set; the database was not changed.");
+  }
+  const initialAdminPassword = process.env.ADMIN_INITIAL_PASSWORD;
+  if (!initialAdminPassword || initialAdminPassword.length < 12) {
+    throw new Error("Set ADMIN_INITIAL_PASSWORD to a 12+ character password before running the seed; the database was not changed.");
+  }
+  await main(initialAdminPassword);
+  await seedRegional();
+}
+
+runSeed()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());

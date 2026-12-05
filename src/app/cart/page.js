@@ -8,7 +8,7 @@ export default function CartPage() {
   const { cart, updateCart, clearCart } = useStore();
   const total = cart.reduce((s, i) => s + i.product.price * i.qty, 0);
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="cart-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-5xl mx-auto">
         <h1 className="display text-4xl md:text-5xl mb-10">Your <em className="gold-text not-italic">Selection</em></h1>
         {cart.length === 0 ? (
@@ -18,7 +18,7 @@ export default function CartPage() {
           <>
             <div className="space-y-4">
               {cart.map(item => (
-                <div key={item.id} className="glass rounded-2xl p-4 flex gap-5 items-center">
+                <div key={item.id} className="cart-page__item glass rounded-2xl p-4 flex gap-5 items-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={item.product.image} alt="" className="w-24 h-24 rounded-xl object-cover" />
                   <div className="flex-1 min-w-0">
@@ -37,7 +37,7 @@ export default function CartPage() {
             </div>
             <div className="glass-strong rounded-2xl mt-8 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
               <div><p className="text-cream/60 text-sm">Subtotal</p><p className="font-serif text-2xl text-gold">{toAED(total)}</p></div>
-              <div className="flex gap-3">
+              <div className="cart-page__actions flex gap-3">
                 <button onClick={clearCart} className="btn btn-outline">Clear Cart</button>
                 <Link href="/checkout" className="btn btn-gold">Proceed to Checkout</Link>
               </div>

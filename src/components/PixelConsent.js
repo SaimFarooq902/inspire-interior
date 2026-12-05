@@ -7,7 +7,7 @@ export default function PixelConsent() {
   const { pixelConsent, grantPixelConsent } = useStore();
   if (pixelConsent) return null;
   return (
-    <div className="fixed bottom-24 right-6 z-[70] glass-strong rounded-2xl p-5 w-72 shadow-2xl">
+    <div className="pixel-consent fixed bottom-24 right-6 z-[70] glass-strong rounded-2xl p-5 w-72 shadow-2xl">
       <p className="text-sm mb-2">Personalised marketing?</p>
       <p className="text-xs text-cream/60 mb-4">We use the Meta Pixel to show relevant interiors and measure campaigns. Choose “Allow” to opt in, or continue without it.</p>
       <div className="flex gap-2">

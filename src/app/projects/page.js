@@ -9,7 +9,7 @@ export default async function ProjectsPage() {
   const tags = ["Residential", "Residential", "Commercial"];
   const withTags = projects.map((p, i) => ({ ...p, tags: p.desc + " " + (tags[i % tags.length]) }));
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="projects-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12 max-w-2xl">
           <p className="eyebrow mb-3">Portfolio</p>

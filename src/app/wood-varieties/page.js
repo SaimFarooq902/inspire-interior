@@ -16,7 +16,7 @@ export default async function WoodVarietiesPage() {
   });
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="wood-varieties-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
@@ -28,7 +28,7 @@ export default async function WoodVarietiesPage() {
               Every log is individually selected from certified sustained harvests, air-seasoned, and kiln-dried to 8–10% moisture content to prevent seasonal movement across arid gulf and regional microclimates.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="wood-varieties-page__actions flex flex-wrap gap-3">
             <Link href="/calculator" className="btn btn-gold text-xs">
               Calculate Timber Price →
             </Link>
@@ -43,7 +43,7 @@ export default async function WoodVarietiesPage() {
           {WOOD_SPECIES.map((wood) => (
             <div
               key={wood.id}
-              className="glass rounded-3xl p-6 border border-white/10 hover:border-gold/40 transition-all card-hover flex flex-col justify-between"
+              className="wood-varieties-page__card glass rounded-3xl p-6 border border-white/10 hover:border-gold/40 transition-all card-hover flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

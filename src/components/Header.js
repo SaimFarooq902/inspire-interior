@@ -4,8 +4,9 @@ import { useEffect, useState, useRef } from "react";
 import { useStore } from "./StoreProvider";
 import { usePathname } from "next/navigation";
 import { BrandLogoHorizontal } from "./BrandLogo";
+import CustomerNotificationBell from "./CustomerNotificationBell";
 
-export default function Header() {
+export default function Header({ announcements = [] }) {
   const {
     cartCount,
     setCartOpen,
@@ -25,20 +26,27 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(null);
   const [mobile, setMobile] = useState(false);
+  const [announcementVisible, setAnnouncementVisible] = useState(() => announcements.length > 0);
   const pathname = usePathname();
   const timer = useRef();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > (announcements.length ? 36 : 24));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [announcements.length]);
 
   useEffect(() => {
     setMobile(false);
     setMega(null);
   }, [pathname]);
+
+  useEffect(() => {
+    const dismissAnnouncement = () => setAnnouncementVisible(false);
+    window.addEventListener("inspire-announcement-dismiss", dismissAnnouncement);
+    return () => window.removeEventListener("inspire-announcement-dismiss", dismissAnnouncement);
+  }, []);
 
   const enter = (key) => {
     clearTimeout(timer.current);
@@ -102,12 +110,13 @@ export default function Header() {
 
   return (
     <header
+      style={{ top: announcementVisible && !scrolled ? "36px" : "0px" }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "glass-strong shadow-[0_12px_45px_rgba(0,0,0,.45)]" : "bg-gradient-to-b from-[#100B08]/90 via-[#17110E]/70 to-transparent"
         }`}
     >
       {/* Top Architectural Utility Bar */}
       <div
-        className={`hidden md:flex items-center justify-between text-[10.5px] tracking-[.18em] uppercase px-6 lg:px-10 border-b border-white/5 transition-all duration-500 ${scrolled ? "h-0 overflow-hidden opacity-0 border-none" : "h-9 opacity-90"
+        className={`header-utility hidden md:flex items-center justify-between text-[10.5px] tracking-[.18em] uppercase px-6 lg:px-10 border-b border-white/5 transition-all duration-500 ${scrolled ? "h-0 overflow-hidden opacity-0 border-none" : "h-9 opacity-90"
           }`}
       >
         <div className="flex items-center gap-2">
@@ -190,14 +199,14 @@ export default function Header() {
       </div>
 
       {/* Main Luxury Navigation Bar */}
-      <div className="flex items-center justify-between px-5 lg:px-10 h-16 md:h-[74px]">
+      <div className="header-main flex items-center justify-between px-3 sm:px-5 lg:px-10 h-16 md:h-[74px]">
         {/* Brand Logo & Monogram */}
-        <Link href="/" className="hover:opacity-95 transition-opacity shrink-0 min-w-0 pr-2">
+        <Link href="/" className="header-brand hover:opacity-95 transition-opacity min-w-0 pr-2">
           <BrandLogoHorizontal variant="gold" withTagline={true} />
         </Link>
 
         {/* Desktop Primary Nav */}
-        <nav className="hidden xl:flex items-center gap-6 2xl:gap-8 text-[11.5px] tracking-[.18em] uppercase">
+        <nav className="header-primary-nav hidden min-[1600px]:flex items-center text-[11.5px] tracking-[.18em] uppercase">
           <div onMouseEnter={() => enter("doors")} onMouseLeave={leave} className="relative py-3">
             <Link
               href="/doors"
@@ -283,7 +292,7 @@ export default function Header() {
           <div
             onMouseEnter={() => enter(mega)}
             onMouseLeave={leave}
-            className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-[680px] glass-strong rounded-3xl p-8 shadow-2xl border border-[#C5A059]/30 animate-[fadeDown_.25s_ease] z-50 backdrop-blur-2xl"
+            className="header-mega-menu absolute right-28 top-[calc(100%+10px)] w-[680px] glass-strong rounded-3xl p-8 shadow-2xl border border-[#C5A059]/30 animate-[fadeDown_.25s_ease] z-50 backdrop-blur-2xl"
           >
             <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-5">
               <div>
@@ -312,7 +321,7 @@ export default function Header() {
         )}
 
         {/* Action icons & CTA */}
-        <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
+        <div className="header-actions flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
           {/* Search Button */}
           <button
             onClick={() => setSearchOpen(true)}
@@ -387,11 +396,12 @@ export default function Header() {
               <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
             </svg>
           </Link>
+          <CustomerNotificationBell />
 
           {/* Master Measurement Booking CTA */}
           <Link
             href="/book-measurement"
-            className="btn btn-gold hidden 2xl:inline-flex !py-2.5 !px-5 !text-[10px] tracking-[.18em]"
+            className="btn btn-gold hidden min-[1920px]:inline-flex !py-2.5 !px-5 !text-[10px] tracking-[.18em]"
           >
             {t.nav_book}
           </Link>
@@ -399,7 +409,7 @@ export default function Header() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobile(!mobile)}
-            className="xl:hidden p-2 text-cream"
+            className="min-[1600px]:hidden p-2 text-cream"
             aria-label="Open mobile menu"
           >
             <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -411,7 +421,7 @@ export default function Header() {
 
       {/* Mobile Drawer Navigation */}
       {mobile && (
-        <div className="xl:hidden glass-strong border-t border-white/10 px-6 py-6 max-h-[82vh] overflow-y-auto space-y-4">
+        <div className="min-[1600px]:hidden glass-strong border-t border-white/10 px-6 py-6 max-h-[82vh] overflow-y-auto space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="eyebrow text-gold">Navigation &amp; Services</span>
             <div className="flex gap-2 text-xs">
@@ -425,6 +435,56 @@ export default function Header() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 border-b border-white/10 pb-4">
+            <button type="button" onClick={() => setSearchOpen(true)} className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-cream/90">
+              Search products
+            </button>
+            <button type="button" onClick={() => setCartOpen(true)} className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-cream/90">
+              Cart ({cartCount})
+            </button>
+            <Link href="/wishlist" className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-cream/90">
+              Wishlist ({wishlist.length})
+            </Link>
+            <Link href="/account" className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-cream/90">
+              My account
+            </Link>
+            <Link href="/boq" className="rounded-lg border border-white/10 px-3 py-2 text-left text-xs text-cream/90">
+              Project BoQ ({boqCount})
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <label className="min-w-0 text-[10px] uppercase tracking-wider text-cream/60">
+              Market
+              <select
+                aria-label="Select market"
+                value={region?.code || ""}
+                onChange={(event) => {
+                  const selectedRegion = regions.find((item) => item.code === event.target.value);
+                  if (selectedRegion) {
+                    setRegion(selectedRegion.code);
+                    if (selectedRegion.currency) setCurrency(selectedRegion.currency);
+                  }
+                }}
+                className="mt-1 block w-full rounded-lg border border-white/10 bg-[#21150F] px-2 py-2 text-xs text-cream"
+              >
+                <option value="" disabled>Select market</option>
+                {regions.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0 text-[10px] uppercase tracking-wider text-cream/60">
+              Currency
+              <select
+                aria-label="Select currency"
+                value={activeCurrency}
+                onChange={(event) => setCurrency(event.target.value)}
+                className="mt-1 block w-full rounded-lg border border-white/10 bg-[#21150F] px-2 py-2 text-xs text-cream"
+              >
+                {currencies.map((item) => <option key={item.code} value={item.code}>{item.code}</option>)}
+              </select>
+            </label>
           </div>
 
           <div className="grid grid-cols-1 gap-1">
@@ -471,11 +531,11 @@ export default function Header() {
         @keyframes fadeDown {
           from {
             opacity: 0;
-            transform: translate(-50%, -10px);
+            transform: translateY(-10px);
           }
           to {
             opacity: 1;
-            transform: translate(-50%, 0);
+            transform: translateY(0);
           }
         }
       `}</style>

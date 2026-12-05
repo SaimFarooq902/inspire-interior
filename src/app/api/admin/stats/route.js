@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 // Real database statistics — no invented numbers
 export async function GET(req) {
-  const denied = (req.headers.get("cookie") || "").includes("inspire_admin=1") ? null
-    : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await requireAdmin(req);
   if (denied) return denied;
   const [orders, paidOrders, quotations, leads, customers, products, activeProducts, subs] = await Promise.all([
     prisma.order.findMany({ select: { total: true, status: true, createdAt: true, paymentStatus: true } }),

@@ -40,7 +40,7 @@ export default function CraftsmanshipPage() {
   ];
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="craftsmanship-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
@@ -64,21 +64,17 @@ export default function CraftsmanshipPage() {
 
         {/* Video / Workshop Showcase Grid */}
         <div id="videos" className="grid lg:grid-cols-2 gap-8 mb-16">
-          <div className="glass-strong rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-            <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+          <div className="craftsmanship-page__video-card glass-strong rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <div className="craftsmanship-motion relative aspect-video bg-black flex items-center justify-center overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/site/1600585154340-be6161a56a0c.jpg"
-                alt="Workshop Joinery Atelier"
-                className="w-full h-full object-cover opacity-80"
+                src="/products/palladio-walnut-main-door.jpg"
+                alt="Hand-crafted walnut entrance door"
+                className="craftsmanship-motion__image w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-              <div className="absolute text-center px-4">
-                <span className="w-16 h-16 rounded-full bg-gold/90 text-espresso flex items-center justify-center mx-auto mb-3 shadow-xl">
-                  ▶
-                </span>
-                <p className="font-serif text-xl text-cream">Workshop Tour: Raw Timber to Polished Portal</p>
-                <p className="text-xs text-gold/80 mt-1 uppercase tracking-widest font-mono">Al Quoz Atelier &amp; CNC Floor</p>
+              <div className="absolute inset-x-0 bottom-0 text-center px-4 pb-4">
+                <p className="font-serif text-base sm:text-lg text-cream leading-tight">Atelier: Raw Timber to Polished Portal</p>
               </div>
             </div>
             <div className="p-6 text-xs text-cream/70">
@@ -86,21 +82,17 @@ export default function CraftsmanshipPage() {
             </div>
           </div>
 
-          <div className="glass-strong rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-            <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+          <div className="craftsmanship-page__video-card glass-strong rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <div className="craftsmanship-motion relative aspect-video bg-black flex items-center justify-center overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/site/1512455177061-36ecf6ea53dc.jpg"
-                alt="Hand Wood Polishing"
-                className="w-full h-full object-cover opacity-80"
+                src="/products/andalusia-carved-entry-door.jpg"
+                alt="Hand-carved timber door finish"
+                className="craftsmanship-motion__image craftsmanship-motion__image--reverse w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-              <div className="absolute text-center px-4">
-                <span className="w-16 h-16 rounded-full bg-gold/90 text-espresso flex items-center justify-center mx-auto mb-3 shadow-xl">
-                  ▶
-                </span>
-                <p className="font-serif text-xl text-cream">Hand Polishing &amp; Italian Lacquer Application</p>
-                <p className="text-xs text-gold/80 mt-1 uppercase tracking-widest font-mono">Sterile Clean-Room Finishing</p>
+              <div className="absolute inset-x-0 bottom-0 text-center px-4 pb-4">
+                <p className="font-serif text-base sm:text-lg text-cream leading-tight">Hand Polishing &amp; Italian Lacquer</p>
               </div>
             </div>
             <div className="p-6 text-xs text-cream/70">
@@ -120,7 +112,7 @@ export default function CraftsmanshipPage() {
             {processes.map((p) => (
               <div
                 key={p.step}
-                className="glass rounded-2xl p-6 border border-white/10 hover:border-gold/40 transition-colors"
+                className="craftsmanship-page__process-card glass rounded-2xl p-6 border border-white/10 hover:border-gold/40 transition-colors"
               >
                 <span className="font-serif text-4xl text-gold/50 block mb-3 font-medium">
                   {p.step}

@@ -27,7 +27,7 @@ export default async function DoorsCatalogPage({ searchParams }) {
   }
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="catalog-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
@@ -39,7 +39,7 @@ export default async function DoorsCatalogPage({ searchParams }) {
               Main entrance portals engineered with solid timber cores, concealed 3D pivot hinges, weather-proof German drop seals, and Italian polyurethane multi-layer finishes.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="catalog-page__actions flex gap-3">
             <Link href="/calculator" className="btn btn-gold text-xs">
               Live Custom Door Calculator →
             </Link>

@@ -13,24 +13,81 @@ export default function AdminHome() {
 /* ---------------- Overview ---------------- */
 function CommandCenter() {
   const [view, setView] = useState("overview");
+  const [adminUser, setAdminUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [authError, setAuthError] = useState("");
   const [stats, setStats] = useState(null);
+  const [statsError, setStatsError] = useState("");
   const [msg, setMsg] = useState("");
 
-  useEffect(() => { fetch("/api/admin/stats").then(r => r.json()).then(setStats).catch(() => { }); }, []);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/auth", { cache: "no-store" })
+      .then(async response => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not verify admin access");
+        if (active) {
+          setAdminUser(result.user);
+          if (result.user.role === "staff") setView("orders");
+        }
+      })
+      .catch(error => {
+        if (active) setAuthError(error.message);
+      })
+      .finally(() => {
+        if (active) setAuthReady(true);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!authReady || adminUser?.role !== "super") return;
+    let active = true;
+    const loadStats = async () => {
+      try {
+        const response = await fetch("/api/admin/stats", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not load dashboard metrics (${response.status})`);
+        const result = await response.json();
+        if (active) {
+          setStats(result);
+          setStatsError("");
+        }
+      } catch (error) {
+        if (active) setStatsError(error.message);
+      }
+    };
+    loadStats();
+    const timer = setInterval(loadStats, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [adminUser, authReady]);
   const flash = (m) => { setMsg(m); setTimeout(() => setMsg(""), 2500); };
 
-  const modules = [
-    ["overview", "Overview"], ["orders", "Orders & Production"], ["quotations", "Quotations"],
+  const allModules = [
+    ["overview", "Overview"], ["operations", "Live Operations"], ["orders", "Orders & Production"], ["quotations", "Quotations"],
     ["leads", "Leads & CRM"], ["meta", "Meta Marketing"], ["regional", "Regional Config"], ["coupons", "Coupons"], ["announcements", "Announcements"],
     ["banners", "Banners"], ["reviews", "Reviews"], ["subscribers", "Subscribers"],
     ["products", "Products"], ["categories", "Categories"], ["materials", "Materials"],
     ["services", "Services"], ["projects", "Projects"], ["testimonials", "Testimonials"],
     ["social", "Social Posts"], ["tickets", "Support Tickets"], ["content", "Site Content"],
+    ["team", "Staff Access"], ["backup", "Backup & Restore"],
   ];
+  const modules = adminUser?.role === "staff"
+    ? [["orders", "Orders & Production"], ["customers", "Customers"], ["leads", "Leads & CRM"]]
+    : allModules;
+
+  if (!authReady) {
+    return <main className="min-h-screen bg-[#17110E] text-cream p-8">Verifying admin access…</main>;
+  }
+  if (authError || !adminUser) {
+    return <main className="min-h-screen bg-[#17110E] text-cream p-8"><p role="alert" className="text-red-300">{authError || "Admin session is unavailable."}</p></main>;
+  }
 
   return (
-    <div className="min-h-screen bg-[#17110E] text-[#F7F3EE] flex">
-      <aside className="w-60 shrink-0 border-r border-white/10 p-5 hidden md:block sticky top-0 h-screen overflow-y-auto">
+    <div className="admin-page min-h-screen bg-[#17110E] text-[#F7F3EE] flex">
+      <aside className="admin-page__sidebar w-60 shrink-0 border-r border-white/10 p-5 hidden md:block sticky top-0 h-screen overflow-y-auto">
         <p className="font-serif text-xl mb-1">Inspire <span className="text-[#C5A059]">Admin</span></p>
         <p className="text-[10px] tracking-[.25em] uppercase text-cream/40 mb-8">Command Center</p>
         <nav className="space-y-0.5">
@@ -47,9 +104,9 @@ function CommandCenter() {
         </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-6 lg:p-10 min-w-0 overflow-x-hidden">
+      <main className="admin-page__main flex-1 p-4 sm:p-6 lg:p-10 min-w-0 overflow-x-hidden">
         {/* Mobile module navigation pill selector */}
-        <div className="md:hidden mb-6 flex overflow-x-auto gap-2 pb-2 no-scrollbar border-b border-white/10">
+        <div className="admin-page__mobile-nav md:hidden mb-6 flex overflow-x-auto gap-2 pb-2 no-scrollbar border-b border-white/10">
           {modules.map(([key, label]) => (
             <button
               key={key}
@@ -63,10 +120,10 @@ function CommandCenter() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div className="admin-page__header flex flex-wrap items-center justify-between gap-4 mb-8">
           <h1 className="display text-3xl capitalize">{modules.find(m => m[0] === view)?.[1] || view}</h1>
           <div className="flex items-center gap-3">
-            {["leads", "quotations", "orders"].includes(view) && (
+            {adminUser.role === "super" && ["leads", "quotations", "orders"].includes(view) && (
               <a
                 href={`/api/admin/export?type=${view}`}
                 download
@@ -75,13 +132,17 @@ function CommandCenter() {
                 Export CSV ↓
               </a>
             )}
+            <span className="text-xs text-cream/45">{adminUser.username} · {adminUser.role}</span>
             {msg && <span className="text-gold text-sm">{msg}</span>}
           </div>
         </div>
-        {view === "overview" && <Overview stats={stats} />}
+        {view === "overview" && <Overview stats={stats} error={statsError} />}
+        {view === "operations" && <OperationsPanel flash={flash} />}
         {view === "meta" && <MetaModule flash={flash} />}
+        {view === "team" && <StaffPanel flash={flash} />}
+        {view === "backup" && <BackupPanel flash={flash} />}
         {view === "regional" && <RegionalConfig flash={flash} />}
-        {["orders", "quotations", "leads", "reviews", "tickets", "subscribers", "customers"].includes(view) && <Records model={view} flash={flash} special={view} />}
+        {["orders", "quotations", "leads", "reviews", "tickets", "subscribers", "customers"].includes(view) && <Records model={view} flash={flash} special={view} isStaff={adminUser.role === "staff"} />}
         {["coupons", "announcements", "products", "categories", "materials", "services", "projects", "testimonials", "social", "banners", "content"].includes(view) && <Crud model={view} flash={flash} />}
       </main>
     </div>
@@ -89,7 +150,8 @@ function CommandCenter() {
 }
 
 /* ---------------- Overview ---------------- */
-function Overview({ stats }) {
+function Overview({ stats, error }) {
+  if (error && !stats) return <p role="alert" className="text-red-300">{error}</p>;
   if (!stats) return <p className="text-cream/50">Loading real metrics…</p>;
   const cards = [
     ["Total Sales (verified paid)", toAED(stats.totalSales)],
@@ -107,6 +169,7 @@ function Overview({ stats }) {
   ];
   return (
     <div>
+      {error && <p role="alert" className="mb-4 text-sm text-red-300">{error} — showing the most recently loaded metrics.</p>}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {cards.map(([l, v]) => (
           <div key={l} className="glass rounded-2xl p-5">
@@ -128,21 +191,66 @@ function Overview({ stats }) {
 }
 
 /* ---------------- Orders / Quotes / Leads (workflow views) ---------------- */
-function Records({ model, flash, special }) {
+function Records({ model, flash, special, isStaff = false }) {
   const [rows, setRows] = useState([]);
   const [sel, setSel] = useState(null);
+  const [customerTimeline, setCustomerTimeline] = useState(null);
+  const [customerMessage, setCustomerMessage] = useState({ title: "", message: "", busy: false });
+  const [search, setSearch] = useState("");
   const [view, setView] = useState("table");
 
   const load = async () => {
-    const r = await fetch(`/api/admin/${model}`);
+    const r = await fetch(`/api/admin/${model}`, { cache: "no-store" });
     const j = await r.json();
     setRows((j.rows || []).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")));
   };
-  useEffect(() => { load(); }, [model]);
+  useEffect(() => {
+    load();
+    if (!["orders", "customers", "leads", "quotations"].includes(model)) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") load();
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [model]);
 
   const update = async (id, data) => {
     const r = await fetch(`/api/admin/${model}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...data }) });
     if (r.ok) { flash("Updated ✓"); load(); } else flash("Update failed");
+  };
+
+  const showCustomerTimeline = async (id) => {
+    const response = await fetch(`/api/admin/customers/${id}/timeline`);
+    if (!response.ok) {
+      flash("Could not load customer history");
+      return;
+    }
+    const result = await response.json();
+    setCustomerTimeline(result.customer);
+    setCustomerMessage({ title: "", message: "", busy: false });
+  };
+
+  const sendCustomerMessage = async (event) => {
+    event.preventDefault();
+    if (!customerTimeline || customerMessage.busy) return;
+    setCustomerMessage(state => ({ ...state, busy: true }));
+    try {
+      const response = await fetch("/api/admin/customer-notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerId: customerTimeline.id,
+          title: customerMessage.title,
+          message: customerMessage.message,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not send message");
+      flash("Customer notification sent");
+      setCustomerMessage({ title: "", message: "", busy: false });
+    } catch (error) {
+      flash(error.message);
+      setCustomerMessage(state => ({ ...state, busy: false }));
+    }
   };
 
   const verifyPayment = async (orderId, decision) => {
@@ -177,7 +285,7 @@ function Records({ model, flash, special }) {
             </div>
           ))}
         </div>
-        <OrderDetail sel={sel} setSel={setSel} update={update} verifyPayment={verifyPayment} flash={flash} />
+        <OrderDetail sel={sel} setSel={setSel} update={update} verifyPayment={verifyPayment} flash={flash} isStaff={isStaff} />
       </>
     ) : (
       <>
@@ -205,7 +313,7 @@ function Records({ model, flash, special }) {
             </tbody>
           </table>
         </div>
-        <OrderDetail sel={sel} setSel={setSel} update={update} verifyPayment={verifyPayment} flash={flash} />
+        <OrderDetail sel={sel} setSel={setSel} update={update} verifyPayment={verifyPayment} flash={flash} isStaff={isStaff} />
       </>
     );
   }
@@ -219,15 +327,25 @@ function Records({ model, flash, special }) {
     subscribers: ["email"],
     customers: ["name", "email", "phone"],
   }[model] || Object.keys(rows[0] || {}).filter(k => k !== "id").slice(0, 6);
+  const visibleRows = rows.filter(row => !search.trim() || Object.values(row)
+    .filter(value => value !== null && typeof value !== "object")
+    .join(" ")
+    .toLowerCase()
+    .includes(search.trim().toLowerCase()));
 
   return (
-    <div className="glass rounded-2xl overflow-x-auto">
-      <table className="w-full text-sm min-w-[720px]">
+    <>
+      <label className="block mb-4">
+        <span className="sr-only">Search {model}</span>
+        <input className="field max-w-xl" value={search} onChange={event => setSearch(event.target.value)} placeholder={`Search ${model} by name, email, order…`} />
+      </label>
+      <div className="glass rounded-2xl overflow-x-auto">
+        <table className="w-full text-sm min-w-[720px]">
         <thead><tr className="text-left text-[10px] tracking-[.2em] uppercase text-cream/40 border-b border-white/10">
           {cols.map(c => <th key={c} className="px-4 py-3">{c}</th>)}<th className="px-4 py-3 text-right">Actions</th>
         </tr></thead>
         <tbody>
-          {rows.map(r => (
+          {visibleRows.map(r => (
             <tr key={r.id} className="border-b border-white/5 hover:bg-white/5">
               {cols.map(c => <td key={c} className="px-4 py-2.5 max-w-[200px] truncate">{typeof r[c] === "boolean" ? (r[c] ? "✓" : "—") : String(r[c] ?? "").slice(0, 60)}</td>)}
               <td className="px-4 py-2.5 text-right whitespace-nowrap">
@@ -241,23 +359,66 @@ function Records({ model, flash, special }) {
                 {model === "reviews" && (
                   <button onClick={() => update(r.id, { approved: !r.approved })} className={`hover:underline text-xs mr-3 ${r.approved ? "text-green-400/80" : "text-gold"}`}>{r.approved ? "Unpublish" : "Approve"}</button>
                 )}
-                {model === "leads" && <LeadStageSelect row={r} update={update} />}
+                {model === "leads" && <LeadStageSelect row={r} update={update} isStaff={isStaff} />}
                 {model === "tickets" && (
                   <button onClick={() => { const rep = prompt("Reply to customer:"); if (rep) update(r.id, { reply: rep, status: "resolved" }); }} className="text-gold hover:underline text-xs mr-3">Reply</button>
+                )}
+                {model === "customers" && (
+                  <button onClick={() => showCustomerTimeline(r.id)} className="text-gold hover:underline text-xs">Timeline</button>
                 )}
               </td>
             </tr>
           ))}
-          {rows.length === 0 && <tr><td className="px-4 py-8 text-cream/50 text-center" colSpan={cols.length + 1}>No records yet.</td></tr>}
+          {visibleRows.length === 0 && <tr><td className="px-4 py-8 text-cream/50 text-center" colSpan={cols.length + 1}>{rows.length ? "No matching records." : "No records yet."}</td></tr>}
         </tbody>
-      </table>
-    </div>
+        </table>
+      </div>
+      {customerTimeline && (
+        <div className="fixed inset-0 z-[80] flex justify-end" onClick={() => setCustomerTimeline(null)}>
+          <div className="absolute inset-0 bg-black/60" />
+          <section className="relative h-full w-full max-w-lg bg-[#241912] border-l border-white/15 overflow-y-auto p-6 sm:p-8" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h2 className="font-serif text-2xl text-gold">{customerTimeline.name}</h2>
+                <p className="text-sm text-cream/55">{customerTimeline.email} · {customerTimeline.phone || "No phone"}</p>
+                <p className="text-xs text-cream/40 mt-1">Customer since {new Date(customerTimeline.createdAt).toLocaleDateString()}</p>
+              </div>
+              <button onClick={() => setCustomerTimeline(null)} aria-label="Close customer timeline" className="text-xl">×</button>
+            </div>
+            {[
+              ["Orders", customerTimeline.orders, row => `${row.number} · ${toAED(row.total)} · ${row.status} / ${row.paymentStatus}`],
+              ["Bookings & inquiries", customerTimeline.inquiries, row => `${row.kind} · ${row.status} · ${row.message || "—"}`],
+              ["Quotations", customerTimeline.quotes, row => `${row.ref} · ${row.productType} · ${row.status}`],
+              ["Reviews", customerTimeline.reviews, row => `${row.rating}/5 · ${row.comment || "No comment"}`],
+              ["Support history", customerTimeline.tickets, row => `${row.subject} · ${row.status}`],
+            ].map(([label, events, summary]) => (
+              <div key={label} className="glass rounded-xl p-4 mb-4">
+                <h3 className="eyebrow mb-3">{label}</h3>
+                {events.map(row => (
+                  <div key={row.id} className="text-sm border-t border-white/5 py-2">
+                    <p>{summary(row)}</p>
+                    <p className="text-[10px] text-cream/40">{new Date(row.createdAt).toLocaleString()}</p>
+                  </div>
+                ))}
+                {!events.length && <p className="text-xs text-cream/45">No history recorded.</p>}
+              </div>
+            ))}
+            <form onSubmit={sendCustomerMessage} className="glass rounded-xl p-4 mb-4 space-y-3">
+              <h3 className="eyebrow">Send customer notification</h3>
+              <input required maxLength={120} className="field" placeholder="Notification title" value={customerMessage.title} onChange={event => setCustomerMessage(state => ({ ...state, title: event.target.value }))} />
+              <textarea required maxLength={2000} rows={3} className="field" placeholder="Write an order update or message" value={customerMessage.message} onChange={event => setCustomerMessage(state => ({ ...state, message: event.target.value }))} />
+              <button disabled={customerMessage.busy} className="btn btn-gold !py-2 !px-4 text-xs">{customerMessage.busy ? "Sending…" : "Send notification"}</button>
+            </form>
+          </section>
+        </div>
+      )}
+    </>
   );
 }
 
 const LEAD_STAGES = ["new", "contacted", "qualified", "consultation", "quotation_sent", "negotiation", "won", "lost"];
 
-function LeadStageSelect({ row, update }) {
+function LeadStageSelect({ row, update, isStaff }) {
   const assign = () => { const n = prompt("Assign to employee:", row.assignedTo || ""); if (n !== null) update(row.id, { assignedTo: n }); };
   const note = () => { const n = prompt("Follow-up note:"); if (n) fetch("/api/admin/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "note", leadId: row.id, stage: row.status, note: n }) }); };
   return (
@@ -265,7 +426,7 @@ function LeadStageSelect({ row, update }) {
       <select value={row.status} onChange={e => update(row.id, { status: e.target.value })} className="field !py-1 !text-[10px] !w-auto inline-block">
         {LEAD_STAGES.map(s => <option key={s} value={s}>{s}</option>)}
       </select>
-      <button onClick={assign} className="text-gold hover:underline text-xs ml-2">Assign</button>
+      {!isStaff && <button onClick={assign} className="text-gold hover:underline text-xs ml-2">Assign</button>}
       <button onClick={note} className="text-champagne/70 hover:underline text-xs ml-2">Log</button>
     </span>
   );
@@ -279,11 +440,10 @@ function ViewToggle({ view, setView }) {
   );
 }
 
-function OrderDetail({ sel, setSel, update, verifyPayment, flash }) {
+function OrderDetail({ sel, setSel, update, verifyPayment, flash, isStaff }) {
   const [detail, setDetail] = useState(null);
   useEffect(() => {
-    if (!sel) return setDetail(null);
-    fetch("/api/track?number=" + sel.number).then(r => r.json()).then(j => setDetail(j.order || null));
+    setDetail(sel || null);
   }, [sel]);
   if (!sel) return null;
   const d = detail || sel;
@@ -315,19 +475,296 @@ function OrderDetail({ sel, setSel, update, verifyPayment, flash }) {
             {d.production.updates.map((u, i) => <p key={i} className="text-cream/65"><span className="capitalize text-champagne">{u.stage}</span> — {u.note || "updated"} <span className="text-[10px] text-cream/40">{new Date(u.at).toLocaleDateString()}</span></p>)}
           </div>
         )}
-        <div className="glass rounded-2xl p-5 mb-5">
+        {!isStaff && (
+          <div className="glass rounded-2xl p-5 mb-5">
           <p className="eyebrow mb-3">Verify payment (bank / COD / advance)</p>
           <div className="flex gap-2">
             <button onClick={() => verifyPayment(sel.id, "paid")} className="btn btn-gold !py-2 !px-4 !text-[10px]">Mark Paid (verified)</button>
             <button onClick={() => verifyPayment(sel.id, "refund")} className="btn btn-outline !py-2 !px-4 !text-[10px]">Record Refund</button>
           </div>
-        </div>
+          </div>
+        )}
         <div>
           <p className="eyebrow mb-2">Internal notes</p>
           <textarea className="field" rows={3} defaultValue={sel.adminNotes} onBlur={e => update(sel.id, { adminNotes: e.target.value })} />
           <p className="text-[10px] text-cream/40 mt-1">Notes save when you click away.</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function OperationsPanel({ flash }) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+
+  const load = async () => {
+    try {
+      const response = await fetch("/api/admin/operations", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Operations request failed (${response.status})`);
+      setData(await response.json());
+      setError("");
+    } catch (err) {
+      setError(err.message || "Could not load live operations");
+    }
+  };
+
+  useEffect(() => {
+    load();
+    const timer = setInterval(load, 15000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const markRead = async (id) => {
+    const response = await fetch("/api/admin/operations", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(id ? { id } : { action: "read_all" }),
+    });
+    if (!response.ok) {
+      flash("Could not update notification");
+      return;
+    }
+    await load();
+  };
+
+  const setMaintenance = async (enabled) => {
+    const response = await fetch("/api/admin/operations", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "maintenance", enabled }),
+    });
+    if (!response.ok) {
+      flash("Could not change maintenance mode");
+      return;
+    }
+    flash(`Maintenance mode ${enabled ? "enabled" : "disabled"}`);
+    await load();
+  };
+
+  const exportRevenue = () => {
+    const rows = [["Date", "Paid revenue (AED)"], ...(data?.revenueByDay || []).map(({ day, revenue }) => [day, revenue])];
+    const csv = rows.map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `revenue-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (error && !data) return <p role="alert" className="text-red-300">{error}</p>;
+  if (!data) return <p className="text-cream/50">Loading live business records…</p>;
+
+  const cards = [
+    ["Active visitors · 5 min", data.activeVisitors],
+    ["Unique visitors · 30 days", data.visitors],
+    ["Paid revenue · today", toAED(data.revenueSummary.today)],
+    ["Paid revenue · 7 days", toAED(data.revenueSummary.week)],
+    ["Paid revenue · month", toAED(data.revenueSummary.month)],
+    ["Abandoned carts · 1+ hour", data.abandonedCarts.length],
+    ["Low / out of stock", data.lowStock.length],
+    ["Failed payments", data.failedPayments.length],
+    ["Unread alerts", data.unreadNotifications],
+  ];
+  const visitorTotal = data.visitorTrend.reduce((sum, point) => sum + point.visitors, 0);
+
+  return (
+    <div className="space-y-6">
+      {error && <p role="alert" className="text-sm text-red-300">{error} — showing the most recently loaded records.</p>}
+      <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-serif text-xl">Website maintenance mode</h2>
+          <p className="text-xs text-cream/50 mt-1">Status: {data.maintenanceMode ? "Enabled" : "Disabled"}</p>
+        </div>
+        <button onClick={() => setMaintenance(!data.maintenanceMode)} className={`btn ${data.maintenanceMode ? "btn-outline" : "btn-gold"} !py-2 !px-4 text-xs`}>
+          {data.maintenanceMode ? "Disable maintenance" : "Enable maintenance"}
+        </button>
+      </div>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        {cards.map(([label, value]) => (
+          <div key={label} className="glass rounded-2xl p-4">
+            <p className="text-[10px] tracking-[.15em] uppercase text-cream/45">{label}</p>
+            <p className="font-serif text-2xl text-[#E8C995] mt-1">{value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="glass rounded-2xl p-5">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <h2 className="font-serif text-xl">Business alerts</h2>
+          <button onClick={() => markRead()} className="text-xs text-gold hover:underline">Mark all read</button>
+        </div>
+        <div className="space-y-2">
+          {data.notifications.map((notice) => (
+            <div key={notice.id} className={`flex justify-between gap-4 rounded-lg p-3 ${notice.readAt ? "bg-white/[.02]" : "bg-gold/10"}`}>
+              <div>
+                <p className="text-sm">{notice.title}</p>
+                <p className="text-xs text-cream/55">{notice.detail} · {new Date(notice.createdAt).toLocaleString()}</p>
+              </div>
+              {!notice.readAt && <button onClick={() => markRead(notice.id)} className="text-xs text-gold shrink-0">Mark read</button>}
+            </div>
+          ))}
+          {!data.notifications.length && <p className="text-sm text-cream/45">No notifications yet.</p>}
+        </div>
+      </div>
+
+      <div className="grid xl:grid-cols-2 gap-6">
+        <div className="glass rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-serif text-xl">Paid revenue · 30 days</h2>
+            <button onClick={exportRevenue} className="text-xs text-gold hover:underline">Export CSV</button>
+          </div>
+          {data.revenueByDay.length
+            ? <AreaChart label="Paid revenue in AED by day" points={data.revenueByDay.map(({ day, revenue }) => ({ day, value: revenue }))} format={toAED} />
+            : <p className="text-sm text-cream/45">No paid orders during this period.</p>}
+        </div>
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Unique visits · 30 days</h2>
+          {visitorTotal
+            ? <AreaChart label="Unique daily website sessions" points={data.visitorTrend.map(({ day, visitors }) => ({ day, value: visitors }))} />
+            : <p className="text-sm text-cream/45">No page activity recorded yet.</p>}
+        </div>
+
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Low stock</h2>
+          <div className="max-h-64 overflow-y-auto space-y-2 text-sm">
+            {data.lowStock.map((product) => (
+              <div key={product.id} className="flex justify-between border-b border-white/5 pb-2">
+                <span>{product.name}<span className="block text-xs text-cream/40">{product.sku}</span></span>
+                <span className={product.stockQuantity === 0 ? "text-red-300" : "text-amber-200"}>{product.stockQuantity} left</span>
+              </div>
+            ))}
+            {!data.lowStock.length && <p className="text-cream/45">No products currently below their configured threshold.</p>}
+          </div>
+        </div>
+
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Abandoned carts</h2>
+          <p className="text-xs text-cream/45 mb-3">Anonymous cart summaries with no activity for at least one hour.</p>
+          <div className="max-h-64 overflow-y-auto space-y-3">
+            {data.abandonedCarts.map((cart, index) => (
+              <div key={`${cart.lastActivity}-${index}`} className="text-sm border-b border-white/5 pb-2">
+                <p>{cart.items} item(s) · {toAED(cart.value)}</p>
+                <p className="text-xs text-cream/50">{cart.products.join(", ")}</p>
+              </div>
+            ))}
+            {!data.abandonedCarts.length && <p className="text-sm text-cream/45">No abandoned carts found.</p>}
+          </div>
+        </div>
+
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Failed payments</h2>
+          <div className="max-h-64 overflow-y-auto space-y-3">
+            {data.failedPayments.map((payment) => (
+              <div key={payment.id} className="text-sm border-b border-white/5 pb-2">
+                <p className="text-red-200">{payment.order.number} · {toAED(payment.amount)}</p>
+                <p className="text-xs text-cream/50">{payment.method} · {payment.order.name} · {new Date(payment.createdAt).toLocaleString()}</p>
+              </div>
+            ))}
+            {!data.failedPayments.length && <p className="text-sm text-cream/45">No failed payments recorded.</p>}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Top pages</h2>
+          <CountBars rows={data.topPages.map(row => ({ label: row.path, value: row.count }))} />
+        </div>
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Traffic sources</h2>
+          <CountBars rows={data.trafficSources.map(row => ({ label: row.source, value: row.count }))} />
+        </div>
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Devices</h2>
+          <CountBars rows={data.deviceBreakdown.map(row => ({ label: row.device, value: row.count }))} />
+        </div>
+        <div className="glass rounded-2xl p-5">
+          <h2 className="font-serif text-xl mb-4">Activity funnel</h2>
+          <CountBars rows={data.conversionFunnel.map(row => ({ label: row.kind.replace(/_/g, " "), value: row.count }))} />
+        </div>
+      </div>
+      {data.analyticsSampled && <p className="text-xs text-amber-200/80">Traffic breakdown is based on the latest 10,000 recorded events in the selected period.</p>}
+
+      <div className="glass rounded-2xl p-5">
+        <h2 className="font-serif text-xl mb-4">Recent live activity</h2>
+        <div className="max-h-72 overflow-y-auto space-y-2">
+          {data.siteEvents.map((event) => (
+            <div key={event.id} className="flex flex-wrap justify-between gap-x-4 text-sm border-b border-white/5 pb-2">
+              <span><span className="text-gold capitalize">{event.kind.replace(/_/g, " ")}</span> · {event.path || "/"}</span>
+              <span className="text-xs text-cream/45">{event.source || "Direct"} · {event.device} · {new Date(event.createdAt).toLocaleTimeString()}</span>
+            </div>
+          ))}
+          {!data.siteEvents.length && <p className="text-sm text-cream/45">No tracked visitor activity yet.</p>}
+        </div>
+      </div>
+
+      <div className="glass rounded-2xl p-5">
+        <h2 className="font-serif text-xl mb-4">Admin audit history</h2>
+        <div className="max-h-64 overflow-y-auto space-y-2">
+          {data.activity.map((item) => (
+            <div key={item.id} className="flex justify-between gap-4 text-sm border-b border-white/5 pb-2">
+              <span>{item.action} · {item.detail || "—"}</span>
+              <span className="text-xs text-cream/45">{item.actor} · {new Date(item.createdAt).toLocaleString()}</span>
+            </div>
+          ))}
+          {!data.activity.length && <p className="text-sm text-cream/45">No audit records yet.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AreaChart({ label, points, format = value => String(value) }) {
+  const max = Math.max(1, ...points.map(point => point.value));
+  const coords = points.map((point, index) => ({
+    ...point,
+    x: points.length < 2 ? 320 : 20 + (index / (points.length - 1)) * 600,
+    y: 145 - (point.value / max) * 112,
+  }));
+  const line = coords.map(point => `${point.x},${point.y}`).join(" ");
+  const area = coords.length ? `M ${coords[0].x},155 L ${coords.map(point => `${point.x},${point.y}`).join(" L ")} L ${coords[coords.length - 1].x},155 Z` : "";
+
+  return (
+    <div className="w-full min-w-0">
+      <svg viewBox="0 0 640 180" role="img" aria-label={label} className="admin-area-chart w-full">
+        <defs>
+          <linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#C5A059" stopOpacity=".4" />
+            <stop offset="100%" stopColor="#C5A059" stopOpacity=".02" />
+          </linearGradient>
+        </defs>
+        <path d="M 20 155 H 620" stroke="rgba(255,255,255,.14)" strokeWidth="1" />
+        {area && <path d={area} fill="url(#adminChartFill)" />}
+        {coords.length > 1 && <polyline points={line} fill="none" stroke="#E8C995" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+        {coords.length === 1 && <circle cx={coords[0].x} cy={coords[0].y} r="5" fill="#E8C995" />}
+        {coords.filter((_, index) => index === 0 || index === coords.length - 1 || index % Math.ceil(coords.length / 5) === 0).map(point => (
+          <g key={point.day}>
+            <circle cx={point.x} cy={point.y} r="3" fill="#E8C995"><title>{point.day}: {format(point.value)}</title></circle>
+            <text x={point.x} y="174" textAnchor={point.x < 40 ? "start" : point.x > 600 ? "end" : "middle"} fill="rgba(250,243,235,.55)" fontSize="10">{point.day.slice(5)}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function CountBars({ rows }) {
+  const max = Math.max(1, ...rows.map(row => row.value));
+  if (!rows.length) return <p className="text-sm text-cream/45">No activity recorded yet.</p>;
+  return (
+    <div className="space-y-3">
+      {rows.map(row => (
+        <div key={row.label} className="min-w-0">
+          <div className="mb-1 flex justify-between gap-3 text-xs">
+            <span className="truncate text-cream/70">{row.label}</span><span>{row.value}</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-gradient-to-r from-[#9E693F] to-[#E8C995]" style={{ width: `${Math.max(2, (row.value / max) * 100)}%` }} />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -427,7 +864,7 @@ function RegionalConfig({ flash }) {
   );
 }
 const FIELDS = {
-  products: ["name", "slug", "sku", "category", "price", "compareAt", "description", "image", "gallery", "material", "featured", "bestSeller", "newArrival", "active"],
+  products: ["name", "slug", "sku", "category", "price", "compareAt", "description", "image", "gallery", "material", "trackInventory", "stockQuantity", "lowStockThreshold", "featured", "bestSeller", "newArrival", "active"],
   categories: ["name", "slug", "icon", "image", "sortOrder"],
   banners: ["slot", "style", "title", "subtitle", "discount", "ctaText", "ctaHref", "image", "video", "visible", "sortOrder"],
   services: ["title", "desc", "icon", "visible", "sortOrder"],
@@ -439,7 +876,7 @@ const FIELDS = {
   announcements: ["text", "ctaText", "ctaHref", "countdown", "endsAt", "active", "sortOrder"],
   content: ["key", "value"],
 };
-const BOOLS = ["featured", "bestSeller", "newArrival", "active", "visible", "firstOrderOnly", "countdown", "available"];
+const BOOLS = ["featured", "bestSeller", "newArrival", "active", "visible", "firstOrderOnly", "countdown", "available", "trackInventory"];
 const LONGS = ["description", "gallery", "quote", "value", "caption", "desc"];
 
 function Crud({ model, flash }) {
@@ -514,7 +951,7 @@ function Crud({ model, flash }) {
                   ) : LONGS.includes(f) ? (
                     <textarea rows={3} className="field" value={edit[f] ?? ""} onChange={e => setEdit({ ...edit, [f]: e.target.value })} />
                   ) : (
-                    <input className="field" type={["price", "compareAt", "rating", "sortOrder", "total", "value", "minOrder", "maxDiscount", "usageLimit", "pricePerSqft"].includes(f) ? "number" : f === "expiresAt" || f === "endsAt" ? "datetime-local" : "text"}
+                    <input className="field" type={["price", "compareAt", "rating", "sortOrder", "total", "value", "minOrder", "maxDiscount", "usageLimit", "pricePerSqft", "stockQuantity", "lowStockThreshold"].includes(f) ? "number" : f === "expiresAt" || f === "endsAt" ? "datetime-local" : "text"}
                       value={edit[f] ?? ""} onChange={e => setEdit({ ...edit, [f]: e.target.value })} />
                   )}
                 </div>
@@ -527,6 +964,138 @@ function Crud({ model, flash }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function StaffPanel({ flash }) {
+  const [staff, setStaff] = useState([]);
+  const [form, setForm] = useState({ username: "", password: "" });
+  const [busy, setBusy] = useState(false);
+
+  const load = async () => {
+    const response = await fetch("/api/admin/staff", { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not load staff accounts");
+    setStaff(result.staff);
+  };
+  useEffect(() => { load().catch(error => flash(error.message)); }, []);
+
+  const create = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const response = await fetch("/api/admin/staff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not create staff account");
+      setForm({ username: "", password: "" });
+      flash("Staff account created. They must change the password at first sign-in.");
+      await load();
+    } catch (error) {
+      flash(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async (account) => {
+    if (!confirm(`Remove staff account "${account.username}"?`)) return;
+    const response = await fetch(`/api/admin/staff?id=${account.id}`, { method: "DELETE" });
+    const result = await response.json();
+    if (!response.ok) return flash(result.error || "Could not remove staff account");
+    flash("Staff account removed");
+    load().catch(error => flash(error.message));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="glass rounded-2xl p-5">
+        <h2 className="font-serif text-xl mb-2">Staff access limits</h2>
+        <p className="text-sm text-cream/60">Staff can view orders, customers, and leads; update order or lead status; add lead follow-up notes; and send customer notifications. They cannot verify or change payments, export data, edit site settings, manage staff, or restore backups.</p>
+      </div>
+      <form onSubmit={create} className="glass rounded-2xl p-5 grid sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
+        <label className="text-xs text-cream/60">Username
+          <input required minLength={3} maxLength={32} pattern="[a-zA-Z0-9._-]+" autoComplete="off" className="field mt-1" value={form.username} onChange={event => setForm({ ...form, username: event.target.value })} />
+        </label>
+        <label className="text-xs text-cream/60">Temporary password (12+ characters)
+          <input required minLength={12} type="password" autoComplete="new-password" className="field mt-1" value={form.password} onChange={event => setForm({ ...form, password: event.target.value })} />
+        </label>
+        <button disabled={busy} className="btn btn-gold !py-3 !px-5">{busy ? "Creating…" : "Add staff"}</button>
+      </form>
+      <div className="glass rounded-2xl overflow-x-auto">
+        <table className="w-full min-w-[500px] text-sm">
+          <thead><tr className="text-left text-[10px] uppercase tracking-[.2em] text-cream/40 border-b border-white/10"><th className="px-4 py-3">Username</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Created</th><th className="px-4 py-3 text-right">Actions</th></tr></thead>
+          <tbody>
+            {staff.map(account => (
+              <tr key={account.id} className="border-b border-white/5">
+                <td className="px-4 py-3">{account.username}</td>
+                <td className="px-4 py-3 capitalize">{account.role}</td>
+                <td className="px-4 py-3">{new Date(account.createdAt).toLocaleDateString()}</td>
+                <td className="px-4 py-3 text-right"><button onClick={() => remove(account)} className="text-red-300 hover:underline">Remove</button></td>
+              </tr>
+            ))}
+            {!staff.length && <tr><td colSpan={4} className="px-4 py-6 text-center text-cream/45">No staff accounts configured.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function BackupPanel({ flash }) {
+  const [busy, setBusy] = useState(false);
+
+  const restore = async (event) => {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    const file = new FormData(formElement).get("backup");
+    if (!(file instanceof File)) return flash("Choose a backup file first");
+    if (!confirm("Restore this backup and replace the current database? A pre-restore backup will download automatically, and all users will be signed out.")) return;
+
+    setBusy(true);
+    try {
+      const response = await fetch("/api/admin/backup", { method: "POST", body: new FormData(formElement) });
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.error || "Restore failed");
+      }
+      const backupBlob = await response.blob();
+      const url = URL.createObjectURL(backupBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = response.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1] || "Inspire_Pre_Restore_Backup.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      flash("Restore complete. Your pre-restore backup has been downloaded; sign in again.");
+      setTimeout(() => { location.href = "/admin/login"; }, 1200);
+    } catch (error) {
+      flash(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="glass rounded-2xl p-5">
+        <h2 className="font-serif text-xl mb-2">Download a database backup</h2>
+        <p className="text-sm text-cream/60 mb-4">The JSON backup contains customer/order data, password hashes, and configured integration credentials. Store it securely. Admin and customer sessions are intentionally excluded.</p>
+        <a href="/api/admin/backup" className="btn btn-gold inline-flex">Download backup</a>
+      </div>
+      <form onSubmit={restore} className="glass rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 className="font-serif text-xl mb-2">Restore database</h2>
+          <p className="text-sm text-cream/60">Restore replaces the current database. The uploaded file must match this installation’s schema. A copy of the current database downloads automatically before the restore completes.</p>
+        </div>
+        <input required type="file" name="backup" accept=".json,application/json" className="block w-full text-sm text-cream/70 file:mr-4 file:rounded-lg file:border-0 file:bg-gold file:px-4 file:py-2 file:text-espresso" />
+        <button disabled={busy} className="btn btn-outline border-red-300/50 text-red-200">{busy ? "Restoring…" : "Restore from backup"}</button>
+      </form>
     </div>
   );
 }

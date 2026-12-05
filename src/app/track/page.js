@@ -26,23 +26,23 @@ export default function TrackPage() {
   };
 
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="track-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <p className="eyebrow mb-3">Order Tracking</p>
           <h1 className="display text-4xl md:text-5xl">Follow your <em className="gold-text not-italic">commission</em></h1>
         </div>
-        <form onSubmit={submit} className="glass rounded-3xl p-8 mb-10">
+        <form onSubmit={submit} className="track-page__form glass rounded-3xl p-8 mb-10">
           <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
             <label className="text-xs text-cream/60">Order number<input name="number" required placeholder="INS-2026-00001" className="field mt-1" /></label>
-            <label className="text-xs text-cream/60">Email used at checkout<input name="email" type="email" placeholder="you@email.com" className="field mt-1" /></label>
+            <label className="text-xs text-cream/60">Email used at checkout<input name="email" type="email" required placeholder="you@email.com" className="field mt-1" /></label>
             <button className="btn btn-gold">{busy ? "Searching…" : "Track"}</button>
           </div>
           {err && <p className="text-red-400/80 text-sm mt-3">{err}</p>}
         </form>
 
         {order && (
-          <div className="glass rounded-3xl p-8">
+          <div className="track-page__result glass rounded-3xl p-8">
             <div className="flex flex-wrap justify-between gap-4 mb-8">
               <div><p className="text-cream/45 text-xs tracking-[.2em] uppercase">Order</p><p className="font-serif text-2xl text-gold">{order.number}</p></div>
               <div><p className="text-cream/45 text-xs tracking-[.2em] uppercase">Status</p><p className="capitalize">{order.status.replace(/-/g, " ")}</p></div>

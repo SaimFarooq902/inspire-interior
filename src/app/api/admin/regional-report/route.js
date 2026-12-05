@@ -1,18 +1,14 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 /**
  * Regional business reporting — separate UAE / Pakistan / International
  * performance with date filters and CSV export. All figures come from
  * the database; profitability only appears where cost data is configured.
  */
-function requireAdmin(req) {
-  return (req.headers.get("cookie") || "").includes("inspire_admin=1") ? null
-    : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
 export async function GET(req) {
-  const denied = requireAdmin(req); if (denied) return denied;
+  const denied = await requireAdmin(req); if (denied) return denied;
   const { searchParams, url } = new URL(req.url);
   const from = searchParams.get("from") ? new Date(searchParams.get("from")) : null;
   const to = searchParams.get("to") ? new Date(searchParams.get("to") + "T23:59:59") : null;

@@ -30,7 +30,7 @@ export default function MediaWallsPage() {
   ];
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="catalog-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
@@ -42,7 +42,7 @@ export default function MediaWallsPage() {
               Transform expansive living rooms, majlises, and master suites with sequence-matched timber paneling, concealed secret doors, and bespoke floating media cabinetry.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="catalog-page__actions flex gap-3">
             <Link href="/calculator" className="btn btn-gold text-xs">
               Calculate Paneling Cost →
             </Link>
@@ -89,7 +89,7 @@ export default function MediaWallsPage() {
               We engineer coordinated ceiling timber coffers, hidden AC return air linear grilles, and floor-to-ceiling bookmatched paneling for premier residences.
             </p>
           </div>
-          <div className="flex gap-3 shrink-0">
+          <div className="catalog-page__actions flex gap-3 shrink-0">
             <Link href="/boq" className="btn btn-gold text-xs">
               Add to Multi-Room BoQ
             </Link>

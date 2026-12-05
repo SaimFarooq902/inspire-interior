@@ -38,7 +38,7 @@ export default function FAQPage() {
   ];
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="faq-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-4xl mx-auto">
         <div className="mb-12 text-center">
           <p className="eyebrow text-gold mb-2">Architectural Clarity</p>
@@ -54,7 +54,7 @@ export default function FAQPage() {
           {faqs.map((f, i) => (
             <div
               key={i}
-              className="glass rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-all"
+              className="faq-page__item glass rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-all"
             >
               <h3 className="font-serif text-lg md:text-xl text-cream mb-2 flex items-start gap-3">
                 <span className="text-gold font-mono text-sm shrink-0 mt-0.5">0{i + 1}.</span>
@@ -71,7 +71,7 @@ export default function FAQPage() {
           <p className="text-xs text-cream/70 max-w-md mx-auto mb-6">
             Speak directly with our chief joiner or technical estimating team.
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="faq-page__cta flex justify-center gap-4">
             <Link href="/contact" className="btn btn-gold text-xs">
               Contact Atelier
             </Link>

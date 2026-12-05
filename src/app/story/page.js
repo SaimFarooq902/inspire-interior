@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export default function StoryPage() {
   return (
-    <div className="bg-espresso min-h-screen">
-      <section className="relative pt-40 pb-24 px-6 lg:px-10">
+    <div className="story-page bg-espresso min-h-screen">
+      <section className="story-page__hero relative pt-40 pb-24 px-6 lg:px-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="https://images.unsplash.com/photo-1562259949-e8e7429ad9b6?auto=format&fit=crop&w=2000&h=1000&q=80" alt="Workshop" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-espresso/80" />
+        <img src="/site/1618221195710-dd6b41faaea6.jpg" alt="Timber-clad contemporary residence" className="story-page__hero-image absolute inset-0 w-full h-full object-cover" />
+        <div className="story-page__hero-scrim absolute inset-0 bg-espresso/80" />
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="eyebrow mb-4">Since 2009 · Al Quoz, Dubai</p>
           <h1 className="display text-4xl sm:text-5xl md:text-7xl mb-6">The <em className="gold-text not-italic">Atelier</em> Story</h1>

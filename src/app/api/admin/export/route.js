@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export async function GET(req) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const model = searchParams.get("type") || "leads";
 
@@ -61,6 +64,7 @@ export async function GET(req) {
     }
 
     const csvText = [headers.join(","), ...lines.map((l) => l.join(","))].join("\n");
+    await prisma.auditLog.create({ data: { actor: "admin", action: "data_exported", detail: model } });
 
     return new NextResponse(csvText, {
       status: 200,

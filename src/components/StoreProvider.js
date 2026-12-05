@@ -31,7 +31,7 @@ export function StoreProvider({ children }) {
       if (savedBoq) setBoqItems(JSON.parse(savedBoq));
       const savedCurr = localStorage.getItem("inspire_currency");
       if (savedCurr) setCurrencyOverride(savedCurr);
-    } catch {}
+    } catch { }
   }, []);
 
   const setLanguage = useCallback((code) => {
@@ -39,14 +39,14 @@ export function StoreProvider({ children }) {
     setCurrentLang(safe);
     try {
       localStorage.setItem("inspire_lang", safe);
-    } catch {}
+    } catch { }
   }, []);
 
   const setCurrency = useCallback((curr) => {
     setCurrencyOverride(curr);
     try {
       localStorage.setItem("inspire_currency", curr);
-    } catch {}
+    } catch { }
   }, []);
 
   const t = useMemo(() => getT(currentLang), [currentLang]);
@@ -97,7 +97,7 @@ export function StoreProvider({ children }) {
       ]);
       setCart(c.items || []);
       setWishlist(w.items || []);
-    } catch {}
+    } catch { }
   }, []);
 
   useEffect(() => {
@@ -135,9 +135,9 @@ export function StoreProvider({ children }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ productId }),
     });
-    const j = await r.json();
+    const j = await r.json().catch(() => ({}));
     await refresh();
-    toast(j.added ? "Added to wishlist" : "Removed from wishlist");
+    toast(r.ok ? (j.added ? "Added to wishlist" : "Removed from wishlist") : "Unable to update wishlist");
   };
 
   // ---------------- Multi-Room BoQ Management ----------------
@@ -145,7 +145,7 @@ export function StoreProvider({ children }) {
     setBoqItems(items);
     try {
       localStorage.setItem("inspire_boq", JSON.stringify(items));
-    } catch {}
+    } catch { }
   };
 
   const addBoqItem = useCallback((item) => {
@@ -156,6 +156,7 @@ export function StoreProvider({ children }) {
       specs: item.specs || "",
       qty: Math.max(1, Number(item.qty) || 1),
       unitPriceAED: Number(item.unitPriceAED) || 0,
+      pricingConfig: item.pricingConfig || null,
       notes: item.notes || "",
       category: item.category || "doors",
     };
@@ -163,7 +164,7 @@ export function StoreProvider({ children }) {
       const next = [...prev, newItem];
       try {
         localStorage.setItem("inspire_boq", JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
     toast(`Added "${newItem.title}" to BoQ (${newItem.room})`);
@@ -174,7 +175,7 @@ export function StoreProvider({ children }) {
       const next = prev.map((item) => (item.id === id ? { ...item, ...updates } : item));
       try {
         localStorage.setItem("inspire_boq", JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
   }, []);
@@ -184,7 +185,7 @@ export function StoreProvider({ children }) {
       const next = prev.filter((item) => item.id !== id);
       try {
         localStorage.setItem("inspire_boq", JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
     toast("Item removed from BoQ");
@@ -194,7 +195,7 @@ export function StoreProvider({ children }) {
     setBoqItems([]);
     try {
       localStorage.removeItem("inspire_boq");
-    } catch {}
+    } catch { }
     toast("BoQ cleared");
   }, [toast]);
 

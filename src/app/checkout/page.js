@@ -57,14 +57,14 @@ export default function CheckoutPage() {
   };
 
   if (done) return (
-    <div className="pt-40 pb-24 px-6 text-center bg-espresso min-h-screen">
+    <div className="checkout-page pt-40 pb-24 px-6 text-center bg-espresso min-h-screen">
       <p className="text-gold text-5xl mb-6">✦</p>
       <h1 className="display text-4xl mb-4">Order Confirmed</h1>
       <p className="text-cream/60 mb-2">Order <span className="text-gold">{done.orderNumber}</span> has been received.</p>
       <p className="text-cream/60 mb-2">Total: <span className="text-gold">{toAED(done.total)}</span></p>
       {payMsg && <p className="glass rounded-xl max-w-md mx-auto px-5 py-3 text-sm text-champagne mb-4">{payMsg}</p>}
       <p className="text-cream/60 mb-8">Our concierge will contact you within 24 hours to arrange measurement & white-glove delivery.</p>
-      <div className="flex gap-3 justify-center">
+      <div className="checkout-page__success-actions flex gap-3 justify-center">
         <Link href={`/track?number=${done.orderNumber}`} className="btn btn-gold">Track This Order</Link>
         <Link href="/shop" className="btn btn-outline">Continue Browsing</Link>
       </div>
@@ -72,7 +72,7 @@ export default function CheckoutPage() {
   );
 
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="checkout-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-5xl mx-auto grid lg:grid-cols-[1.2fr_.8fr] gap-10">
         <div>
           <h1 className="display text-4xl mb-10">Checkout</h1>
@@ -107,7 +107,7 @@ export default function CheckoutPage() {
           )}
         </div>
 
-        <aside className="glass rounded-3xl p-8 h-max sticky top-28">
+        <aside className="checkout-page__summary glass rounded-3xl p-8 h-max sticky top-28">
           <p className="eyebrow mb-5">Order Summary</p>
           <div className="space-y-3 text-sm">
             {cart.map(i => (

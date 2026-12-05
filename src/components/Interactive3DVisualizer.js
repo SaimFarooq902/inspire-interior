@@ -64,11 +64,11 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
   };
 
   return (
-    <div className="glass-strong rounded-3xl p-6 lg:p-10 border border-[#C5A059]/30 relative overflow-hidden">
+    <div className="visualizer-page__panel glass-strong rounded-3xl p-6 lg:p-10 border border-[#C5A059]/30 relative overflow-hidden">
       <div className="grid lg:grid-cols-[1.3fr_0.9fr] gap-10 items-center">
         {/* Interactive 3D Canvas / Perspective Box */}
         <div
-          className="relative min-h-[460px] md:min-h-[560px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing perspective-1200"
+          className="visualizer-page__canvas relative min-h-[460px] md:min-h-[560px] flex items-center justify-center select-none cursor-grab active:cursor-grabbing perspective-1200"
           onMouseDown={handlePointerDown}
           onMouseMove={handlePointerMove}
           onMouseUp={handlePointerUp}
@@ -184,7 +184,7 @@ export default function Interactive3DVisualizer({ initialFinish = "walnut" }) {
           </div>
 
           {/* Quick controls overlay */}
-          <div className="absolute bottom-4 inset-x-4 flex justify-between items-center text-[10px] tracking-[.18em] uppercase text-cream/60">
+          <div className="visualizer-page__canvas-controls absolute bottom-4 inset-x-4 flex justify-between items-center text-[10px] tracking-[.18em] uppercase text-cream/60">
             <span className="bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
               Drag or swipe to rotate 3D view
             </span>

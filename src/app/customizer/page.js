@@ -10,7 +10,7 @@ export default async function CustomizerPage() {
     prisma.product.findMany({ where: { active: true }, select: { id: true, name: true } }),
   ]);
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="customizer-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
           <p className="eyebrow mb-3">The Commission Desk</p>

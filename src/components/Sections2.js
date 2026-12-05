@@ -35,7 +35,7 @@ export function MaterialLibrary() {
         <div className="reveal reveal-d2 relative">
           <div className="aspect-[4/5] rounded-3xl overflow-hidden glass">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?auto=format&fit=crop&w=900&h=1100&q=80&sat=${sel % 2 ? 60 : 100}`}
+            <img src="/products/palladio-walnut-main-door.jpg"
               alt="Wood macro" className="w-full h-full object-cover" style={{ filter: `hue-rotate(${sel * 14}deg) sepia(${.1 + sel * .05})` }} />
           </div>
           <div className="glass-strong rounded-2xl absolute -bottom-6 left-6 right-6 md:right-auto md:w-72 p-5 flex items-center gap-4">
@@ -54,18 +54,27 @@ export function BannerSection({ banner }) {
   const seasonal = style === "seasonal";
   return (
     <section className={`px-6 lg:px-10 ${seasonal ? "py-20 bg-espresso" : "py-0"}`}>
-      <div className={`max-w-7xl mx-auto relative overflow-hidden ${seasonal ? "rounded-3xl" : ""} reveal`}>
-        <div className={`relative ${seasonal ? "aspect-[16/8] min-h-[420px]" : "aspect-[21/9] min-h-[360px]"}`}>
+      <div className={`max-w-7xl mx-auto relative w-full min-w-0 overflow-hidden ${seasonal ? "rounded-3xl" : ""} reveal`}>
+        <div className={`relative w-full min-w-0 ${seasonal ? "aspect-[16/8] min-h-[420px]" : "aspect-[21/9] min-h-[360px]"}`}>
           {banner.video ? (
             <video src={banner.video} autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover" />
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={banner.image} alt={banner.title} loading="lazy" className="zoom-img absolute inset-0 w-full h-full object-cover" />
+            <img
+              src={banner.image}
+              alt={banner.title}
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = "/site/1600585154340-be6161a56a0c.jpg";
+              }}
+              className="zoom-img absolute inset-0 w-full h-full object-cover"
+            />
           )}
           <div className={`absolute inset-0 ${seasonal ? "bg-gradient-to-r from-espresso/90 via-espresso/50 to-transparent" : "bg-espresso/55"}`} />
-          <div className={`relative z-10 h-full flex flex-col justify-center p-8 md:p-14 ${seasonal ? "max-w-xl" : "items-center text-center mx-auto"}`}>
+          <div className={`relative z-10 h-full w-full min-w-0 flex flex-col justify-center p-6 sm:p-8 md:p-14 ${seasonal ? "max-w-xl" : "items-center text-center mx-auto max-w-3xl"}`}>
             {banner.discount && <span className="glass rounded-full px-4 py-1.5 text-xs tracking-[.25em] text-champagne w-max mb-5">{banner.discount}</span>}
-            <h2 className={`display ${seasonal ? "text-4xl md:text-6xl" : "text-3xl md:text-5xl text-champagne"} mb-3`}>{banner.title}</h2>
+            <h2 className={`display w-full max-w-full break-words ${seasonal ? "text-3xl sm:text-4xl md:text-6xl" : "text-3xl md:text-5xl text-champagne"} mb-3`}>{banner.title}</h2>
             {banner.subtitle && <p className="text-cream/75 mb-7 max-w-md">{banner.subtitle}</p>}
             {seasonal && banner.endsAt && <div className="mb-7"><Countdown endsAt={banner.endsAt} /></div>}
             <Link href={banner.ctaHref || "/shop"} className="btn btn-gold w-max">{banner.ctaText || "Shop now"}</Link>
@@ -85,7 +94,7 @@ export function SocialGallery({ posts, instagram, facebook }) {
             <p className="eyebrow mb-3">Social Atelier</p>
             <h2 className="display text-4xl md:text-5xl">Life at the <em className="gold-text not-italic">workshop</em></h2>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <a href={instagram || "#"} target="_blank" rel="noreferrer" className="btn btn-outline !text-[10px]">Follow on Instagram</a>
             <a href={facebook || "#"} target="_blank" rel="noreferrer" className="btn btn-outline !text-[10px]">Follow on Facebook</a>
           </div>
@@ -95,7 +104,16 @@ export function SocialGallery({ posts, instagram, facebook }) {
             const inner = (
               <div className="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-white/10 hover:border-gold/60 transition-all duration-500">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt={p.caption} loading="lazy" className="zoom-img w-full h-full object-cover" />
+                <img
+                  src={p.image}
+                  alt={p.caption}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = "/products/riviera-custom-villa-project.jpg";
+                  }}
+                  className="zoom-img w-full h-full object-cover"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-4">
                   <p className="text-xs leading-snug">{p.caption}</p>
                 </div>

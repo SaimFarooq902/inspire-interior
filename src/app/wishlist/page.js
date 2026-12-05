@@ -6,13 +6,13 @@ import Link from "next/link";
 export default function WishlistPage() {
   const { wishlist, addToCart, toggleWishlist } = useStore();
   return (
-    <div className="pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
+    <div className="wishlist-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-6xl mx-auto">
         <h1 className="display text-4xl md:text-5xl mb-10">Your <em className="gold-text not-italic">Wishlist</em></h1>
         {wishlist.length === 0 ? <p className="text-cream/50">Nothing saved yet. <Link href="/shop" className="text-gold">Find something you love</Link>.</p> : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {wishlist.map(w => (
-              <div key={w.id} className="glass rounded-2xl overflow-hidden card-hover">
+              <div key={w.id} className="wishlist-page__card glass rounded-2xl overflow-hidden card-hover">
                 <Link href={`/product/${w.product.slug}`} className="block aspect-[4/3] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={w.product.image} alt="" loading="lazy" className="w-full h-full object-cover" />

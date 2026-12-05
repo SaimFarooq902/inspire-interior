@@ -75,11 +75,11 @@ export default function BookMeasurementPage() {
       `• Notes: ${form.notes || "None"}\n\n` +
       `Please confirm surveyor availability and timber sample box.`
     );
-    window.open(`https://wa.me/97140000000?text=${text}`, "_blank");
+    window.open(`https://wa.me/966501967501?text=${text}`, "_blank");
   };
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="measurement-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-5xl mx-auto">
         <div className="mb-10 text-center max-w-2xl mx-auto">
           <p className="eyebrow text-gold mb-2">Technical Site Service</p>
@@ -92,7 +92,7 @@ export default function BookMeasurementPage() {
         </div>
 
         {confirmed ? (
-          <div className="glass-strong rounded-3xl p-10 border border-emerald-500/40 text-center space-y-4 max-w-2xl mx-auto shadow-2xl">
+          <div className="measurement-page__confirmation glass-strong rounded-3xl p-10 border border-emerald-500/40 text-center space-y-4 max-w-2xl mx-auto shadow-2xl">
             <span className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 text-3xl flex items-center justify-center mx-auto">
               ✓
             </span>
@@ -100,7 +100,7 @@ export default function BookMeasurementPage() {
             <p className="text-xs text-cream/70 leading-relaxed max-w-md mx-auto">
               Thank you, <strong>{form.name}</strong>. Your site survey request has been recorded in our dispatch system (Lead #{confirmed}). A technical coordinator will call you to confirm gate access and timing.
             </p>
-            <div className="pt-4 flex justify-center gap-3">
+            <div className="measurement-page__confirmation-actions pt-4 flex justify-center gap-3">
               <button
                 onClick={handleWhatsAppBooking}
                 className="btn btn-gold text-xs uppercase tracking-wider"
@@ -137,7 +137,7 @@ export default function BookMeasurementPage() {
                     required
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+971 50 ... / +92 300 ..."
+                    placeholder="+966501967501"
                     className="field text-xs"
                   />
                 </div>
@@ -272,7 +272,7 @@ export default function BookMeasurementPage() {
             </form>
 
             {/* Sidebar Benefits */}
-            <div className="glass rounded-3xl p-6 lg:p-8 border border-white/10 space-y-5 text-xs text-cream/70">
+            <div className="measurement-page__benefits glass rounded-3xl p-6 lg:p-8 border border-white/10 space-y-5 text-xs text-cream/70">
               <p className="eyebrow text-gold">What&apos;s Included in Survey</p>
               <ul className="space-y-3">
                 <li className="flex gap-2.5">

@@ -18,7 +18,7 @@ export default async function CustomFurniturePage() {
   });
 
   return (
-    <div className="pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
+    <div className="catalog-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
@@ -30,7 +30,7 @@ export default async function CustomFurniturePage() {
               Every table, desk, and credenza is commissioned to exact architectural scale, showcasing live-edge solid walnut, solid brass mortise inlays, and silky hand-rubbed Danish oils.
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="catalog-page__actions flex gap-3">
             <Link href="/calculator" className="btn btn-gold text-xs">
               Live Customizer &amp; Pricing →
             </Link>
@@ -50,7 +50,7 @@ export default async function CustomFurniturePage() {
           <p className="text-xs text-cream/70 max-w-xl mx-auto mb-6">
             Upload your CAD drawing, 3D render, or moodboard sketch. Our engineering team calculates exact timber volumes, joinery stress analysis, and delivers a fully priced proposal within 24 hours.
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="catalog-page__actions flex justify-center gap-4">
             <Link href="/contact" className="btn btn-gold text-xs">
               Submit Drawing to Atelier
             </Link>

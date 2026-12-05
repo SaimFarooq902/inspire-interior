@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { captureAttribution } from "@/lib/attribution";
 import { useStore } from "@/components/StoreProvider";
 import { toAED } from "@/lib/format";
+import { CUSTOMIZER_FEATURES, CUSTOMIZER_TYPE_MULTIPLIERS, calculateCustomCommissionPrice } from "@/lib/customizerPricing";
 
 export default function CustomizerClient({ materials, products }) {
   const { addToCart, toast } = useStore();
@@ -16,21 +17,20 @@ export default function CustomizerClient({ materials, products }) {
   const [features, setFeatures] = useState([]);
   const [refProduct, setRefProduct] = useState(products[0]?.id || "");
 
-  const FEATURES = [
-    ["CNC carved detailing", 1200], ["Brass inlay", 900], ["Tempered glass panel", 1500],
-    ["Concealed hinges", 350], ["Smart lock preparation", 500], ["Sound insulation core", 800],
-  ];
-
   const sel = materials.find(m => m.slug === mat);
   const rate = sel ? sel.pricePerSqft : 40;
-  const typeMult = { "Solid Wood Door": 1, "Wardrobe": 1.15, "Kitchen Unit": 1.3, "Wall Paneling": 0.9, "Furniture Piece": 1.1 }[type] || 1;
+  const typeMult = CUSTOMIZER_TYPE_MULTIPLIERS;
 
   const estimate = useMemo(() => {
-    const sqft = (width / 100) * (height / 100) * 10.7639;
-    const featureSum = features.reduce((s, f) => s + (FEATURES.find(x => x[0] === f)?.[1] || 0), 0);
-    const base = sqft * rate * typeMult * (1 + (thickness - 4.5) * 0.08);
-    const total = (base + featureSum) * qty;
-    return Math.round(total * 100) / 100;
+    return calculateCustomCommissionPrice({
+      materialRate: rate,
+      type,
+      width,
+      height,
+      thickness,
+      qty,
+      features,
+    }).total;
   }, [width, height, thickness, rate, typeMult, features, qty]);
 
   const toggled = (f) => setFeatures(fs => fs.includes(f) ? fs.filter(x => x !== f) : [...fs, f]);
@@ -54,14 +54,26 @@ export default function CustomizerClient({ materials, products }) {
     if (!email) return;
     const r = await fetch("/api/quotation", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, productType: type, material: sel?.name, finish, width, height, qty, notes: features.join(", "), estimate, items: [{ label: summary, price: estimate }], ...captureAttribution() }),
+      body: JSON.stringify({
+        name,
+        email,
+        productType: type,
+        material: sel?.name,
+        finish,
+        width,
+        height,
+        qty,
+        notes: features.join(", "),
+        pricingConfig: { model: "customizer", materialSlug: mat, type, width, height, thickness, qty, features },
+        ...captureAttribution(),
+      }),
     });
     const j = await r.json();
-    toast(j.ok ? `Quotation ${j.ref} submitted — our team will price it within 24h` : "Failed to submit quotation");
+    toast(j.ok ? `Quotation ${j.ref} submitted — our team will price it within 24h` : j.error || "Failed to submit quotation");
   };
 
   return (
-    <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10">
+    <div className="customizer-page__layout grid lg:grid-cols-[1.1fr_.9fr] gap-10">
       <div className="glass rounded-3xl p-8 space-y-7">
         <div>
           <p className="eyebrow mb-3">1 · Commission Type</p>
@@ -80,7 +92,7 @@ export default function CustomizerClient({ materials, products }) {
         </div>
         <div>
           <p className="eyebrow mb-3">3 · Dimensions (cm)</p>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="customizer-page__dimensions grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="text-xs text-cream/60">Width<input type="number" min="10" max="600" value={width} onChange={e => setWidth(+e.target.value)} className="field mt-1" /></label>
             <label className="text-xs text-cream/60">Height<input type="number" min="10" max="400" value={height} onChange={e => setHeight(+e.target.value)} className="field mt-1" /></label>
             <label className="text-xs text-cream/60">Thickness<input type="number" min="1" max="12" step="0.5" value={thickness} onChange={e => setThickness(+e.target.value)} className="field mt-1" /></label>
@@ -96,7 +108,7 @@ export default function CustomizerClient({ materials, products }) {
         <div>
           <p className="eyebrow mb-3">5 · Additional Features</p>
           <div className="flex flex-wrap gap-2">
-            {FEATURES.map(([f, p]) => (
+            {CUSTOMIZER_FEATURES.map(([f, p]) => (
               <button key={f} onClick={() => toggled(f)} className={`glass rounded-full px-4 py-2 text-xs transition-all ${features.includes(f) ? "text-gold border-gold/60" : "hover:border-white/40"}`}>
                 {f} <span className="text-cream/40">+{toAED(p)}</span>
               </button>

@@ -1,17 +1,17 @@
 /* Inspire Interiors — Universal Responsive & Polish Layer */
 
 :root {
-  --espresso: #17110E;
-  --chocolate: #241912;
-  --gold: #C5A059;
-  --champagne: #E8C995;
-  --cream: #F7F3EE;
+  --espresso: #0D0705;
+  --chocolate: #1C0F0A;
+  --gold: #C97B4B;
+  --champagne: #F3C68F;
+  --cream: #FAF3EB;
 }
 
-/* Prevent any horizontal page overflow */
+/* Keep the document viewport-sized while allowing intentional carousel scrolling. */
 html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   position: relative;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
@@ -24,18 +24,13 @@ html, body {
 /* Fluid responsive text wrapping */
 h1, h2, h3, h4, .display {
   overflow-wrap: break-word;
-  word-break: break-word;
+  word-break: normal;
   text-wrap: balance;
 }
 
-p, span, a, label {
-  overflow-wrap: break-word;
-}
-
-/* Ensure images and media never breach containers */
+/* Keep images and media inside their containers without overriding explicit aspect sizing. */
 img, video, iframe, svg, canvas {
   max-width: 100%;
-  height: auto;
 }
 
 /* Mobile-friendly table wrappers */

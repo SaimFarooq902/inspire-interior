@@ -9,8 +9,9 @@ export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {
+  const regionSegment = params?.region;
   const raw = params?.slug;
-  const key = (Array.isArray(raw) ? raw : [raw]).filter(Boolean).join("/");
+  const key = [regionSegment, ...(Array.isArray(raw) ? raw : raw ? [raw] : [])].filter(Boolean).join("/");
   const page = await prisma.landingPage.findUnique({ where: { slug: key } }).catch(() => null);
   if (!page) return {};
   return {
@@ -22,8 +23,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function RegionalLanding({ params }) {
+  const regionSegment = params?.region;
   const raw = params?.slug;
-  const key = (Array.isArray(raw) ? raw : [raw]).filter(Boolean).join("/");
+  const key = [regionSegment, ...(Array.isArray(raw) ? raw : raw ? [raw] : [])].filter(Boolean).join("/");
   const page = await prisma.landingPage.findUnique({ where: { slug: key } });
   if (!page || !page.active) notFound();
 
@@ -34,8 +36,8 @@ export default async function RegionalLanding({ params }) {
   const testimonials = await prisma.testimonial.findMany({ where: { visible: true }, take: 3 });
   const cityNames = body.city ? null : (body.regions || []);
 
-  const waNumber = (region?.whatsapp || "").replace(/\D/g, "");
-  const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent("Hello Inspire Interiors, I'd like a quote for my project in " + (body.city || region?.name || "your area") + ".")}` : "/contact";
+  const waNumber = "966501967501";
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent("Hello Inspire Interiors, I'd like a quote for my project in " + (body.city || region?.name || "your area") + ".")}`;
 
   return (
     <div>

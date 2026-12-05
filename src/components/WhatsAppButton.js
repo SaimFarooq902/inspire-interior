@@ -16,7 +16,7 @@ export default function WhatsAppButton({ phone }) {
     notes: "",
   });
 
-  const rawNum = (region?.whatsapp || phone || "+97140000000").replace(/[^0-9]/g, "");
+  const rawNum = "+966501967501";
 
   const handleStructuredEnquiry = async (e) => {
     e.preventDefault();
@@ -128,11 +128,11 @@ export default function WhatsAppButton({ phone }) {
       {/* Structured WhatsApp Enquiry Modal */}
       {showQuickModal && (
         <div
-          className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+          className="fixed inset-0 z-[75] flex items-center justify-center overflow-y-auto p-4 bg-black/75 backdrop-blur-md"
           onClick={() => setShowQuickModal(false)}
         >
           <div
-            className="glass-strong rounded-3xl p-6 lg:p-8 max-w-lg w-full border border-[#C5A059]/40 shadow-2xl relative"
+            className="glass-strong rounded-3xl p-5 sm:p-6 lg:p-8 max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto border border-[#C5A059]/40 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -160,7 +160,7 @@ export default function WhatsAppButton({ phone }) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[11px] text-cream/60 block mb-1">Phone / WhatsApp *</label>
                   <input
@@ -168,7 +168,7 @@ export default function WhatsAppButton({ phone }) {
                     required
                     value={quickForm.phone}
                     onChange={(e) => setQuickForm({ ...quickForm, phone: e.target.value })}
-                    placeholder="+971 50 ... / +92 300 ..."
+                    placeholder="+966501967501"
                     className="field text-xs"
                   />
                 </div>

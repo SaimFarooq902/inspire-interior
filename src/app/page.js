@@ -26,9 +26,21 @@ export default async function HomePage() {
   const fresh = products.filter(p => p.newArrival);
   const seasonal = banners.find(b => b.style === "seasonal");
   const rest = banners.filter(b => b.style !== "seasonal");
+  const localSocialImages = [
+    "/products/palladio-walnut-main-door.jpg",
+    "/products/andalusia-carved-entry-door.jpg",
+    "/products/milano-matte-kitchen.jpg",
+    "/site/1600585154340-be6161a56a0c.jpg",
+    "/products/riviera-custom-villa-project.jpg",
+    "/products/verona-glass-display-unit.jpg",
+  ];
+  const socialPosts = posts.map((post, index) => ({
+    ...post,
+    image: localSocialImages[index % localSocialImages.length],
+  }));
 
   return (
-    <>
+    <div className="home-page">
       <Hero hero={hero} categories={categories} />
       <CategoryStrip categories={categories} />
 
@@ -64,7 +76,12 @@ export default async function HomePage() {
                   <Link key={p.id} href={`/product/${p.slug}`} className="group card-hover rounded-2xl overflow-hidden bg-white/70 border border-espresso/10">
                     <div className="aspect-[4/5] overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.image || "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"} alt={p.name} loading="lazy" className="zoom-img w-full h-full object-cover" />
+                      <img
+                        src={p.image || "/products/firenze-dining-table.jpg"}
+                        alt={p.name}
+                        loading="lazy"
+                        className="zoom-img w-full h-full object-cover"
+                      />
                     </div>
                     <div className="p-4">
                       <p className="font-serif text-base leading-snug group-hover:text-[#8a6a2f] transition-colors">{p.name}</p>
@@ -94,7 +111,12 @@ export default async function HomePage() {
               <div key={pr.id} className="reveal glass rounded-3xl overflow-hidden card-hover">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={pr.image || "https://images.unsplash.com/photo-1513694203232-a79a83d03831?auto=format&fit=crop&w=800&q=80"} alt={pr.title} loading="lazy" className="zoom-img w-full h-full object-cover" />
+                  <img
+                    src={pr.image || "/site/1600585154340-be6161a56a0c.jpg"}
+                    alt={pr.title}
+                    loading="lazy"
+                    className="zoom-img w-full h-full object-cover"
+                  />
                   <span className="absolute top-3 left-3 glass rounded-full px-3 py-1 text-[9px] tracking-[.2em] uppercase">{pr.location}</span>
                 </div>
                 <div className="p-6">
@@ -103,12 +125,12 @@ export default async function HomePage() {
                   <div className="grid grid-cols-2 gap-2 text-center text-[10px] tracking-[.18em] uppercase">
                     <div className="relative rounded-xl overflow-hidden aspect-video">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={pr.beforeImg || "https://images.unsplash.com/photo-1595526114344-93f663459e7e?auto=format&fit=crop&w=400&q=80"} alt="Before" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                      <img src="/products/modena-sliding-wardrobe.jpg" alt="Before" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
                       <span className="absolute bottom-1 left-1/2 -translate-x-1/2 glass rounded-full px-2 py-0.5">Before</span>
                     </div>
                     <div className="relative rounded-xl overflow-hidden aspect-video">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={pr.afterImg || "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=400&q=80"} alt="After" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                      <img src="/products/riviera-custom-villa-project.jpg" alt="After" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
                       <span className="absolute bottom-1 left-1/2 -translate-x-1/2 bg-gold text-espresso rounded-full px-2 py-0.5 font-semibold">After</span>
                     </div>
                   </div>
@@ -124,7 +146,7 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
           <div className="reveal relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://images.unsplash.com/photo-1562259949-e8e7429ad9b6?auto=format&fit=crop&w=1200&h=900&q=80" alt="Workshop" loading="lazy" className="zoom-img w-full h-full object-cover" />
+            <img src="/site/1600607687939-ce8a6c25118c.jpg" alt="Contemporary interior featuring timber cabinetry" loading="lazy" className="zoom-img w-full h-full object-cover" />
           </div>
           <div className="reveal reveal-d2">
             <p className="eyebrow mb-4">The Atelier</p>
@@ -167,8 +189,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SocialGallery posts={posts} instagram={hero.instagram} facebook={hero.facebook} />
+      <SocialGallery posts={socialPosts} instagram={hero.instagram} facebook={hero.facebook} />
       <Newsletter />
-    </>
+    </div>
   );
 }

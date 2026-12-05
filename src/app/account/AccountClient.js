@@ -21,7 +21,13 @@ export default function AccountClient() {
     if (j.customer) setForm({ name: j.customer.name, phone: j.customer.phone || "", password: "" });
     setLoading(false);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") load();
+    }, 20000);
+    return () => clearInterval(timer);
+  }, []);
 
   const doAuth = async (e) => {
     e.preventDefault(); setBusy(true);
@@ -96,6 +102,7 @@ export default function AccountClient() {
       )}
       {tab === "Orders" && (
         <div className="space-y-4">
+          <p className="text-xs text-cream/45">Order and payment status refresh automatically. New updates also appear in the notification bell.</p>
           {customer.orders.length === 0 && <p className="text-cream/50">No orders yet. <span className="text-gold">Browse the collection</span> to begin.</p>}
           {customer.orders.map(o => (
             <div key={o.id} className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">

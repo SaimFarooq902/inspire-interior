@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { detectCountry, countryToRegionCode } from "@/lib/region";
+import { getCustomerId } from "@/lib/customerAuth";
 
 // UTM / Meta click identifiers that map onto Lead attribution fields
 const UTM_MAP = {
   utm_source: "source", utm_campaign: "campaign", utm_medium: "adset",
   utm_content: "creative", utm_term: "productInterest",
 };
-
-function readCookie(req, name) {
-  return (req.headers.get("cookie") || "").match(new RegExp(name + "=(\\d+)"))?.[1];
-}
 
 // Contact / consultation / support / whatsapp leads with full attribution
 export async function POST(req) {
@@ -20,8 +17,9 @@ export async function POST(req) {
     return NextResponse.json({ error: "Name, email and message are required" }, { status: 400 });
   }
   if (kind === "support") {
+    const customerId = await getCustomerId(req);
     const t = await prisma.supportTicket.create({
-      data: { name, email, subject: body.subject || "Support request", message, customerId: Number(readCookie(req, "inspire_customer")) || null },
+      data: { name, email, subject: body.subject || "Support request", message, customerId },
     });
     return NextResponse.json({ ok: true, ticketId: t.id });
   }
