@@ -3,23 +3,29 @@ import { Hero, CategoryStrip, ServicesStrip, Newsletter } from "@/components/Sec
 import { BannerSection, MaterialLibrary, SocialGallery } from "@/components/Sections2";
 import { ProductCarousel } from "@/components/ProductCard";
 import Link from "next/link";
+import { safeDbRead } from "@/lib/safeDbRead";
 
 export const dynamic = "force-dynamic";
 
 function j(v) { try { return JSON.parse(v || "[]"); } catch { return []; } }
-
 export default async function HomePage() {
   const [products, categories, banners, services, testimonials, projects, posts, contentRows] = await Promise.all([
-    prisma.product.findMany({ where: { active: true } }),
-    prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.banner.findMany({ where: { visible: true, slot: "home" }, orderBy: { sortOrder: "asc" } }),
-    prisma.service.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.testimonial.findMany({ where: { visible: true } }),
-    prisma.project.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.socialPost.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.siteContent.findMany(),
+    safeDbRead(() => prisma.product.findMany({ where: { active: true } }), []),
+    safeDbRead(() => prisma.category.findMany({ orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.banner.findMany({ where: { visible: true, slot: "home" }, orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.service.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.testimonial.findMany({ where: { visible: true } }), []),
+    safeDbRead(() => prisma.project.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.socialPost.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.siteContent.findMany(), []),
   ]);
-  const hero = Object.fromEntries(contentRows.map(r => [r.key, r.value]));
+  const hero = {
+    hero_title: "Bespoke interiors\ncrafted to last",
+    hero_eyebrow: "Made for the way you live",
+    hero_desc: "Thoughtful timber craft and tailored spaces, made for your home.",
+    hero_image: "/products/palladio-walnut-main-door.jpg",
+    ...Object.fromEntries(contentRows.map(r => [r.key, r.value])),
+  };
 
   const featured = products.filter(p => p.featured);
   const best = products.filter(p => p.bestSeller);

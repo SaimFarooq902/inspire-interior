@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { safeDbRead } from "@/lib/safeDbRead";
 import { ProductGrid } from "@/components/ProductCard";
 import Link from "next/link";
 
@@ -9,12 +10,12 @@ export default async function ShopPage({ searchParams }) {
   const where = { active: true };
   if (category) where.category = category;
   if (q) where.name = { contains: q };
-  let products = await prisma.product.findMany({ where });
+  let products = await safeDbRead(() => prisma.product.findMany({ where }), []);
   if (tag === "best") products = products.filter(p => p.bestSeller);
   if (tag === "new") products = products.filter(p => p.newArrival);
   if (tag === "featured") products = products.filter(p => p.featured);
 
-  const categories = await prisma.category.findMany({ orderBy: { sortOrder: "asc" } });
+  const categories = await safeDbRead(() => prisma.category.findMany({ orderBy: { sortOrder: "asc" } }), []);
   const title = category ? categories.find(c => c.slug === category)?.name : tag === "best" ? "Best Sellers" : tag === "new" ? "New Arrivals" : tag === "featured" ? "Featured" : "The Full Collection";
 
   return (

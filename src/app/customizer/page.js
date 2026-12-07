@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { safeDbRead } from "@/lib/safeDbRead";
 import CustomizerClient from "./CustomizerClient";
 
 export const dynamic = "force-dynamic";
@@ -6,8 +7,8 @@ export const metadata = { title: "Product Customizer — Inspire Interiors" };
 
 export default async function CustomizerPage() {
   const [materials, products] = await Promise.all([
-    prisma.material.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.product.findMany({ where: { active: true }, select: { id: true, name: true } }),
+    safeDbRead(() => prisma.material.findMany({ orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.product.findMany({ where: { active: true }, select: { id: true, name: true } }), []),
   ]);
   return (
     <div className="customizer-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">

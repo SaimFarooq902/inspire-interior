@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { safeDbRead } from "@/lib/safeDbRead";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ const materialImages = {
 function j(v) { try { return JSON.parse(v || "{}"); } catch { return {}; } }
 
 export default async function MaterialsPage() {
-  const materials = await prisma.material.findMany({ orderBy: { sortOrder: "asc" } });
+  const materials = await safeDbRead(() => prisma.material.findMany({ orderBy: { sortOrder: "asc" } }), []);
   return (
     <div className="materials-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
       <div className="max-w-7xl mx-auto">

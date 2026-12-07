@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { ProductGrid } from "@/components/ProductCard";
+import { safeDbRead } from "@/lib/safeDbRead";
 
 export const dynamic = "force-dynamic";
 
@@ -10,12 +11,12 @@ export const metadata = {
 };
 
 export default async function KitchenCabinetsPage() {
-  const products = await prisma.product.findMany({
+  const products = await safeDbRead(() => prisma.product.findMany({
     where: {
       active: true,
       category: { contains: "kitchen" },
     },
-  });
+  }), []);
 
   return (
     <div className="catalog-page pt-28 pb-24 px-6 lg:px-10 bg-[#17110E] min-h-screen text-[#F7F3EE]">

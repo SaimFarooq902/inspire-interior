@@ -1,11 +1,12 @@
 import { prisma } from "@/lib/prisma";
+import { safeDbRead } from "@/lib/safeDbRead";
 import ProjectsClient from "./ProjectsClient";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Project Portfolio — Inspire Interiors" };
 
 export default async function ProjectsPage() {
-  const projects = await prisma.project.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } });
+  const projects = await safeDbRead(() => prisma.project.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }), []);
   const tags = ["Residential", "Residential", "Commercial"];
   const withTags = projects.map((p, i) => ({ ...p, tags: p.desc + " " + (tags[i % tags.length]) }));
   return (

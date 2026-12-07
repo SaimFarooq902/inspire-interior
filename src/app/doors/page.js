@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { ProductGrid } from "@/components/ProductCard";
+import { safeDbRead } from "@/lib/safeDbRead";
 
 export const dynamic = "force-dynamic";
 
@@ -11,19 +12,19 @@ export const metadata = {
 
 export default async function DoorsCatalogPage({ searchParams }) {
   const { type, wood } = searchParams;
-  let products = await prisma.product.findMany({
+  let products = await safeDbRead(() => prisma.product.findMany({
     where: {
       active: true,
       category: { contains: "door" },
     },
-  });
+  }), []);
 
   // If specific category is requested or fallback to all active doors
   if (products.length === 0) {
-    products = await prisma.product.findMany({
+    products = await safeDbRead(() => prisma.product.findMany({
       where: { active: true },
       take: 8,
-    });
+    }), []);
   }
 
   return (

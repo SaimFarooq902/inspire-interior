@@ -2,14 +2,15 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import ProductClient from "./ProductClient";
 import { ProductGrid } from "@/components/ProductCard";
+import { safeDbRead } from "@/lib/safeDbRead";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductPage({ params }) {
-  const p = await prisma.product.findUnique({ where: { slug: params.slug } });
+  const p = await safeDbRead(() => prisma.product.findUnique({ where: { slug: params.slug } }), null);
   if (!p) notFound();
-  let related = await prisma.product.findMany({ where: { category: p.category, active: true, id: { not: p.id } }, take: 4 });
-  if (!related.length) related = await prisma.product.findMany({ where: { active: true, id: { not: p.id } }, take: 4 });
+  let related = await safeDbRead(() => prisma.product.findMany({ where: { category: p.category, active: true, id: { not: p.id } }, take: 4 }), []);
+  if (!related.length) related = await safeDbRead(() => prisma.product.findMany({ where: { active: true, id: { not: p.id } }, take: 4 }), []);
 
   return (
     <div className="product-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">

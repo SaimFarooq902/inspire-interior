@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
+import { safeDbRead } from "@/lib/safeDbRead";
 
 // Regional landing pages: /uae, /uae/dubai, /uae/abu-dhabi, /uae/sharjah, /pakistan, /international
 // Content and SEO come from the database (Admin → CMS → Landing Pages) — never duplicated content.
@@ -26,14 +27,14 @@ export default async function RegionalLanding({ params }) {
   const regionSegment = params?.region;
   const raw = params?.slug;
   const key = [regionSegment, ...(Array.isArray(raw) ? raw : raw ? [raw] : [])].filter(Boolean).join("/");
-  const page = await prisma.landingPage.findUnique({ where: { slug: key } });
+  const page = await safeDbRead(() => prisma.landingPage.findUnique({ where: { slug: key } }), null);
   if (!page || !page.active) notFound();
 
-  const region = await prisma.region.findUnique({ where: { code: page.regionCode } });
-  const zones = await prisma.deliveryZone.findMany({ where: { regionCode: page.regionCode, active: true } });
+  const region = await safeDbRead(() => prisma.region.findUnique({ where: { code: page.regionCode } }), null);
+  const zones = await safeDbRead(() => prisma.deliveryZone.findMany({ where: { regionCode: page.regionCode, active: true } }), []);
   const body = safeJson(page.body);
-  const products = await prisma.product.findMany({ where: { active: true, featured: true }, take: 4 });
-  const testimonials = await prisma.testimonial.findMany({ where: { visible: true }, take: 3 });
+  const products = await safeDbRead(() => prisma.product.findMany({ where: { active: true, featured: true }, take: 4 }), []);
+  const testimonials = await safeDbRead(() => prisma.testimonial.findMany({ where: { visible: true }, take: 3 }), []);
   const cityNames = body.city ? null : (body.regions || []);
 
   const waNumber = "966501967501";

@@ -1,11 +1,12 @@
 export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
+import { safeDbRead } from "@/lib/safeDbRead";
 import ContactClient from "./ContactClient";
 
 export const metadata = { title: "Contact & Consultation — Inspire Interiors" };
 
 export default async function ContactPage() {
-  const rows = await prisma.siteContent.findMany();
+  const rows = await safeDbRead(() => prisma.siteContent.findMany(), []);
   const info = Object.fromEntries(rows.map(r => [r.key, r.value]));
   return (
     <div className="contact-page pt-32 pb-24 px-6 lg:px-10 bg-espresso min-h-screen">
