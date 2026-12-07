@@ -4,13 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "node scripts/generate-prisma-clients.cjs && next build",
     "start": "next start",
-    "postinstall": "prisma generate",
+    "postinstall": "node scripts/generate-prisma-clients.cjs",
     "db:push": "prisma db push",
-    "db:seed": "node prisma/seed.js"
+    "db:push:postgres": "prisma db push --schema=prisma/schema.postgresql.prisma",
+    "db:plan:sqlite-to-postgres": "node scripts/migrate-sqlite-to-postgres.cjs --plan-only",
+    "db:migrate:sqlite-to-postgres": "node scripts/migrate-sqlite-to-postgres.cjs",
+    "db:smoke:neon": "node scripts/smoke-neon-e2e.cjs",
+    "db:seed": "node scripts/run-seed.mjs"
   },
   "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
     "@prisma/client": "^5.22.0",
     "bcryptjs": "^3.0.3",
     "next": "14.2.15",

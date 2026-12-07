@@ -4,6 +4,23 @@ import { prisma } from "@/lib/prisma";
 import { createAdminSession, getAdminUser, setAdminSessionCookie } from "@/lib/adminAuth";
 import { isStrongAdminPassword } from "@/lib/adminPassword";
 
+export async function PATCH(req) {
+  const admin = await getAdminUser(req);
+  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  if (admin.mustChangePassword) {
+    await prisma.adminUser.update({
+      where: { id: admin.id },
+      data: { mustChangePassword: false },
+    });
+    await prisma.auditLog.create({
+      data: { actor: admin.username, action: "admin_password_change_skipped", detail: "" },
+    });
+  }
+
+  return NextResponse.json({ ok: true });
+}
+
 export async function POST(req) {
   const admin = await getAdminUser(req);
   if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -123,6 +123,7 @@ function CommandCenter() {
         <div className="admin-page__header flex flex-wrap items-center justify-between gap-4 mb-8">
           <h1 className="display text-3xl capitalize">{modules.find(m => m[0] === view)?.[1] || view}</h1>
           <div className="flex items-center gap-3">
+            <Link href="/admin/password" className="text-xs text-cream/60 hover:text-gold">Change password</Link>
             {adminUser.role === "super" && ["leads", "quotations", "orders"].includes(view) && (
               <a
                 href={`/api/admin/export?type=${view}`}

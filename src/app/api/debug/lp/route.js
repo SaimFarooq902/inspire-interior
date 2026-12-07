@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+// This diagnostic endpoint queries the deployment database at request time.
+// Do not execute it while Next.js is collecting static pages during a build.
+export const dynamic = "force-dynamic";
+
 export async function GET(req) {
   // Simulate the exact page params Next 14 gives for /uae under [region]/[[...slug]]
   const variants = {

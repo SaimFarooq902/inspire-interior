@@ -1,6 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src/lib/prisma.js";
 import bcrypt from "bcryptjs";
-const prisma = new PrismaClient();
 
 const img = (slug, w = 1200, h = 900) =>
   `https://images.unsplash.com/${slug}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;

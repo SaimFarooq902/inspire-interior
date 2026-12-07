@@ -13,6 +13,5 @@ export default async function AdminLayout({ children }) {
   }
   if (!admin) redirect("/admin/login");
   if (admin.mustChangePassword && pathname !== "/admin/password") redirect("/admin/password");
-  if (!admin.mustChangePassword && pathname === "/admin/password") redirect("/admin");
   return children;
 }
