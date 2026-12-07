@@ -25,7 +25,7 @@ The app keeps its current SQLite setup for local development. If `DATABASE_URL` 
 
 ## Configure Vercel
 
-In the Vercel project, open **Settings → Environment Variables** and add `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) for Production. Add separate development/preview database URLs for Preview deployments if those environments will be used. Do not use a `NEXT_PUBLIC_` prefix for database URLs.
+In the Vercel project, open **Settings → Environment Variables** and add `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) for **Production and Preview**. Preview deployments use their own environment-variable scope; Production values do not automatically apply to Preview. If you do not maintain a separate preview database, use the same Neon values for both scopes. `DATABASE_URL` should use the `-pooler` host for runtime traffic; `DATABASE_URL_UNPOOLED` should use the direct host for schema setup. After changing variables, redeploy so the new deployment receives them. Do not use a `NEXT_PUBLIC_` prefix for database URLs.
 
 Push the code containing both Prisma schemas and the importer to GitHub, then deploy or redeploy from Vercel. `postinstall` and `build` generate both Prisma clients. The build does not change the hosted database schema; schema setup is the explicit `db:push:postgres` step above.
 

@@ -15,7 +15,13 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) ||
+  "http://localhost:3000";
+
 export const metadata = {
+  metadataBase: new URL(siteOrigin),
   title: "INSPIRE INTERIORS — Architectural Woodwork & Bespoke Living",
   description: "Bespoke doors, kitchens, wardrobes, media walls and wall paneling. Handcrafted architectural millwork across Pakistan, Saudi Arabia, the UAE, and worldwide.",
   icons: {
