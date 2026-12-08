@@ -10,8 +10,14 @@ export const dynamic = "force-dynamic";
 function j(v) { try { return JSON.parse(v || "[]"); } catch { return []; } }
 export default async function HomePage() {
   const [products, categories, banners, services, testimonials, projects, posts, contentRows] = await Promise.all([
-    safeDbRead(() => prisma.product.findMany({ where: { active: true } }), []),
-    safeDbRead(() => prisma.category.findMany({ orderBy: { sortOrder: "asc" } }), []),
+    safeDbRead(() => prisma.product.findMany({
+      where: { active: true },
+      select: { id: true, name: true, slug: true, sku: true, category: true, price: true, compareAt: true, image: true, description: true, material: true, featured: true, bestSeller: true, newArrival: true },
+    }), []),
+    safeDbRead(() => prisma.category.findMany({
+      orderBy: { sortOrder: "asc" },
+      select: { id: true, name: true, slug: true, icon: true, image: true },
+    }), []),
     safeDbRead(() => prisma.banner.findMany({ where: { visible: true, slot: "home" }, orderBy: { sortOrder: "asc" } }), []),
     safeDbRead(() => prisma.service.findMany({ where: { visible: true }, orderBy: { sortOrder: "asc" } }), []),
     safeDbRead(() => prisma.testimonial.findMany({ where: { visible: true } }), []),
@@ -23,7 +29,7 @@ export default async function HomePage() {
     hero_title: "Bespoke interiors\ncrafted to last",
     hero_eyebrow: "Made for the way you live",
     hero_desc: "Thoughtful timber craft and tailored spaces, made for your home.",
-    hero_image: "/products/palladio-walnut-main-door.jpg",
+    hero_image: "/site/1600585154340-be6161a56a0c.jpg",
     ...Object.fromEntries(contentRows.map(r => [r.key, r.value])),
   };
 

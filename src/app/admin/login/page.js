@@ -6,13 +6,31 @@ export default function AdminLogin() {
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
+    setErr("");
     const f = Object.fromEntries(new FormData(e.target));
-    const r = await fetch("/api/admin/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
-    const result = await r.json();
-    setBusy(false);
-    if (r.ok) location.href = result.mustChangePassword ? "/admin/password" : "/admin";
-    else setErr(result.error || "Invalid credentials");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const r = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(f),
+        signal: controller.signal,
+        cache: "no-store",
+      });
+      const result = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(result.error || "Invalid credentials");
+      location.href = result.mustChangePassword ? "/admin/password" : "/admin";
+    } catch (error) {
+      setErr(error.name === "AbortError"
+        ? "Sign-in timed out. Check the Vercel database settings and try again."
+        : error.message || "Could not reach the sign-in service. Please try again.");
+    } finally {
+      clearTimeout(timeout);
+      setBusy(false);
+    }
   };
   return (
     <div className="admin-login-page min-h-screen bg-[#17110E] flex items-center justify-center px-6">

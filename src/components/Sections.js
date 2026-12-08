@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Icon } from "./Icon";
 
@@ -20,8 +21,16 @@ export function Hero({ hero, categories }) {
     <section className="home-hero relative min-h-[70vh] md:min-h-[92vh] flex items-center overflow-hidden">
       {/* Cinematic background */}
       <div className="absolute inset-0" style={{ transform: `translateY(${offset}px)` }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={hero.hero_image} alt="Luxury villa" className={`w-full h-[120%] object-cover transition-transform duration-[2000ms] ${loaded ? "scale-100" : "scale-110"}`} />
+        <Image
+          src={hero.hero_image || "/site/1600585154340-be6161a56a0c.jpg"}
+          alt="Contemporary luxury home framed by mature trees"
+          fill
+          priority
+          quality={78}
+          sizes="100vw"
+          unoptimized={/^https?:\/\//i.test(hero.hero_image || "")}
+          className={`object-cover transition-transform duration-[2000ms] ${loaded ? "scale-100" : "scale-110"}`}
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/60 to-espresso/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-espresso/40" />
       </div>
